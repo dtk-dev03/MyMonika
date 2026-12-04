@@ -1,0 +1,41 @@
+name: Build exporter
+
+on:
+  push:
+    branches: [main]
+    paths: ["exporter/**", ".github/workflows/exporter.yml"]
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyInstaller
+        run: python -m pip install --upgrade pip pyinstaller
+
+      - name: Quick self-test (syntax + decoder)
+        working-directory: exporter
+        run: |
+          python -c "from mymonika_exporter import core; print('exporter', core.EXPORTER_VERSION)"
+
+      - name: Build MyMonika-Exporter.exe
+        working-directory: exporter
+        run: >
+          pyinstaller --noconfirm --onefile --windowed
+          --name MyMonika-Exporter
+          --version-file version_info.txt
+          --paths .
+          run_exporter.py
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: MyMonika-Exporter-windows
+          path: exporter/dist/MyMonika-Exporter.exe
+          retention-days: 30

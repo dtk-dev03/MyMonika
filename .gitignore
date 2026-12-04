@@ -1,0 +1,22 @@
+# Never commit DDLC / MAS art or packs (fan rules: assets come from the user's own install)
+*.rpa
+*.rpyc
+mod_assets/
+monika-pack*.zip
+pack-output/
+test-output/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+build/
+dist/
+*.spec
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
