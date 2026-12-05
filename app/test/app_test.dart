@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mymonika/app_state.dart';
 import 'package:mymonika/lines.dart';
 import 'package:mymonika/main.dart';
+import 'package:mymonika/screens/home_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -21,7 +22,9 @@ void main() {
     await tester.tap(find.text('I understand'));
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
-    expect(find.text('Talk'), findsOneWidget);
+    expect(find.byType(HomeScreen), findsOneWidget);
+    expect(find.text('Before we start'), findsNothing);
+    expect(s.noticeAccepted, isTrue);
 
     // Remove the app so its timers stop before the test ends.
     await tester.pumpWidget(const SizedBox());
