@@ -39,7 +39,7 @@ android {
             dimension = "build"
             resValue("string", "app_name", "MyMonika")
         }
-        create("testing") {
+        create("unlocked") {
             dimension = "build"
             applicationIdSuffix = ".testing"
             resValue("string", "app_name", "MyMonika Testing")

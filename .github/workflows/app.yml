@@ -30,7 +30,7 @@ jobs:
       - name: Build APK (normal)
         run: flutter build apk --release --flavor public 2>&1 | tee ../step.log; exit ${PIPESTATUS[0]}
       - name: Build APK (testing)
-        run: flutter build apk --release --flavor testing --dart-define=MM_TESTING=true 2>&1 | tee ../step.log; exit ${PIPESTATUS[0]}
+        run: flutter build apk --release --flavor unlocked --dart-define=MM_TESTING=true 2>&1 | tee ../step.log; exit ${PIPESTATUS[0]}
       - name: Report failure
         if: failure()
         run: |
@@ -43,4 +43,4 @@ jobs:
       - uses: actions/upload-artifact@v5
         with:
           name: MyMonika-TESTING-android-apk
-          path: app/build/app/outputs/flutter-apk/app-testing-release.apk
+          path: app/build/app/outputs/flutter-apk/app-unlocked-release.apk
