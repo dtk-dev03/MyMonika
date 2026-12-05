@@ -65,5 +65,6 @@
   "testingFonts": "Spielschriften aus meinem Paket nutzen",
   "testingFontsReset": "Standardschriften nutzen",
   "fontsLoaded": "Spielschriften geladen!",
-  "fontsNotFound": "In diesem Paket sind keine Spielschriften. Erstelle ein neues Paket mit Exporter 0.1.5 oder neuer."
+  "fontsNotFound": "In diesem Paket sind keine Spielschriften. Erstelle ein neues Paket mit Exporter 0.1.5 oder neuer.",
+  "fontsHowTo": "Wähle monika-pack.zip oder die drei Schriftdateien aus dem Ordner assets/fonts des Pakets."
 }

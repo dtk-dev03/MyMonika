@@ -101,15 +101,25 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Future<void> _importFonts() async {
     final t = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
+    // Accept the pack .zip, or the font files from an unzipped pack.
+    // FileType.any, because some phones hide .ttf/.zip with a filter.
     final picked = await FilePicker.pickFiles(
-      type: FileType.custom,
-      allowedExtensions: const ['zip'],
+      type: FileType.any,
+      allowMultiple: true,
     );
-    final path = picked.isEmpty ? null : picked.single.path;
-    if (path == null) return;
+    final paths = [
+      for (final f in picked)
+        if (f.path != null) f.path!,
+    ];
+    if (paths.isEmpty) return;
     var found = 0;
     try {
-      found = await GameFonts.importFromPack(path);
+      final zips = paths.where((p) => p.toLowerCase().endsWith('.zip'));
+      if (zips.isNotEmpty) {
+        found = await GameFonts.importFromPack(zips.first);
+      } else {
+        found = await GameFonts.importFontFiles(paths);
+      }
     } catch (_) {
       found = 0;
     }
@@ -274,6 +284,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       Text(t.spritePackLater),
                       if (kTesting) ...[
                         const SizedBox(height: 12),
+                        Text(t.fontsHowTo,
+                            style: TextStyle(
+                                fontSize: 13,
+                                color: MmPalette.of(context).muted)),
+                        const SizedBox(height: 6),
                         MmButton(
                           label: t.testingFonts,
                           icon: Icons.font_download_outlined,

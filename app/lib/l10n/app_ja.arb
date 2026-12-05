@@ -65,5 +65,6 @@
   "testingFonts": "パックのゲームフォントを使う",
   "testingFontsReset": "標準フォントを使う",
   "fontsLoaded": "ゲームフォントを読み込みました！",
-  "fontsNotFound": "このパックにゲームフォントがありません。Exporter 0.1.5以降で新しいパックを作ってください。"
+  "fontsNotFound": "このパックにゲームフォントがありません。Exporter 0.1.5以降で新しいパックを作ってください。",
+  "fontsHowTo": "monika-pack.zip か、パックの assets/fonts フォルダにある3つのフォントファイルを選んでください。"
 }

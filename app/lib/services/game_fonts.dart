@@ -88,6 +88,22 @@ class GameFonts {
     }
   }
 
+  /// Copies game fonts the user picked one by one (e.g. from an unzipped
+  /// pack's assets/fonts folder). Returns how many were recognised.
+  static Future<int> importFontFiles(List<String> paths) async {
+    final d = await _dir();
+    await d.create(recursive: true);
+    var found = 0;
+    for (final p in paths) {
+      final name = p.split(RegExp(r'[\\/]')).last;
+      if (!_roles.containsKey(name)) continue;
+      await File(p).copy('${d.path}/$name');
+      found++;
+    }
+    if (found > 0) await _loadSaved();
+    return found;
+  }
+
   /// Forget the game fonts and go back to the default fonts.
   static Future<void> reset() async {
     final d = await _dir();

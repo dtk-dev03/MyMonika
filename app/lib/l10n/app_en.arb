@@ -65,5 +65,6 @@
   "testingFonts": "Use the game fonts from my pack",
   "testingFontsReset": "Use the standard fonts",
   "fontsLoaded": "Game fonts loaded!",
-  "fontsNotFound": "No game fonts found in this pack. Make a new pack with Exporter 0.1.5 or newer."
+  "fontsNotFound": "No game fonts found in this pack. Make a new pack with Exporter 0.1.5 or newer.",
+  "fontsHowTo": "Pick monika-pack.zip, or the three font files from the pack's assets/fonts folder."
 }

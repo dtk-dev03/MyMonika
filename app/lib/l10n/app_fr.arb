@@ -65,5 +65,6 @@
   "testingFonts": "Utiliser les polices du jeu de mon pack",
   "testingFontsReset": "Utiliser les polices standard",
   "fontsLoaded": "Polices du jeu chargées !",
-  "fontsNotFound": "Aucune police du jeu dans ce pack. Crée un nouveau pack avec l'exportateur 0.1.5 ou plus récent."
+  "fontsNotFound": "Aucune police du jeu dans ce pack. Crée un nouveau pack avec l'exportateur 0.1.5 ou plus récent.",
+  "fontsHowTo": "Choisis monika-pack.zip ou les trois fichiers de police du dossier assets/fonts du pack."
 }

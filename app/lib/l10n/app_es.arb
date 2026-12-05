@@ -65,5 +65,6 @@
   "testingFonts": "Usar las fuentes del juego de mi paquete",
   "testingFontsReset": "Usar las fuentes estándar",
   "fontsLoaded": "¡Fuentes del juego cargadas!",
-  "fontsNotFound": "Este paquete no tiene fuentes del juego. Crea uno nuevo con el exportador 0.1.5 o posterior."
+  "fontsNotFound": "Este paquete no tiene fuentes del juego. Crea uno nuevo con el exportador 0.1.5 o posterior.",
+  "fontsHowTo": "Elige monika-pack.zip o los tres archivos de fuente de la carpeta assets/fonts del paquete."
 }

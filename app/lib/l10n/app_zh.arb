@@ -65,5 +65,6 @@
   "testingFonts": "使用资源包里的游戏字体",
   "testingFontsReset": "使用默认字体",
   "fontsLoaded": "游戏字体已加载！",
-  "fontsNotFound": "这个资源包里没有游戏字体。请用 0.1.5 或更新版本的导出工具重新制作。"
+  "fontsNotFound": "这个资源包里没有游戏字体。请用 0.1.5 或更新版本的导出工具重新制作。",
+  "fontsHowTo": "选择 monika-pack.zip，或资源包 assets/fonts 文件夹里的三个字体文件。"
 }
