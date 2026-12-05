@@ -1,5 +1,7 @@
 name: App bootstrap
 on: workflow_dispatch
+permissions:
+  contents: write
 jobs:
   bootstrap:
     runs-on: ubuntu-latest
@@ -15,8 +17,9 @@ jobs:
           flutter pub add flutter_localizations --sdk=flutter
           flutter pub add dev:flutter_launcher_icons
           flutter --version > FLUTTER_VERSION.txt
-      - uses: actions/upload-artifact@v4
-        with:
-          name: app-skeleton
-          path: app
-          include-hidden-files: true
+      - run: |
+          cd app
+          git init -q -b app-skeleton
+          git -c user.name=dtk-dev03 -c user.email=dtk-dev03@users.noreply.github.com add -A
+          git -c user.name=dtk-dev03 -c user.email=dtk-dev03@users.noreply.github.com commit -q -m "App skeleton"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" app-skeleton
