@@ -48,5 +48,10 @@
   "creditsSpritePacks": "Los creadores de los paquetes de sprites aparecerán aquí cuando importes tu paquete de Monika.",
   "licenses": "Licencias",
   "aiNote": "Código escrito con la ayuda de Claude, un asistente de programación con IA.",
-  "linesEnglishOnly": "Por ahora, las frases de Monika están en inglés."
+  "linesEnglishOnly": "Por ahora, las frases de Monika están en inglés.",
+  "settingsAppearance": "Aspecto",
+  "uiPhone": "Como el teléfono",
+  "uiLight": "Claro",
+  "uiDark": "Oscuro",
+  "uiDayNight": "Oscuro de noche"
 }

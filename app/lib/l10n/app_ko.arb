@@ -48,5 +48,10 @@
   "creditsSpritePacks": "모니카 팩을 가져오면 스프라이트 팩 제작자가 여기에 표시됩니다.",
   "licenses": "라이선스",
   "aiNote": "코드는 AI 코딩 도우미 Claude의 도움으로 작성되었습니다.",
-  "linesEnglishOnly": "모니카의 대사는 지금은 영어로만 제공됩니다."
+  "linesEnglishOnly": "모니카의 대사는 지금은 영어로만 제공됩니다.",
+  "settingsAppearance": "화면",
+  "uiPhone": "휴대폰 설정대로",
+  "uiLight": "밝게",
+  "uiDark": "어둡게",
+  "uiDayNight": "밤에는 어둡게"
 }

@@ -11,9 +11,9 @@ import '../widgets/polka_dots.dart';
 class CreditsScreen extends StatelessWidget {
   const CreditsScreen({super.key});
 
-  Widget _link(String text, String url) => ListTile(
+  Widget _link(BuildContext context, String text, String url) => ListTile(
         title: Text(text),
-        trailing: const Icon(Icons.open_in_new, color: MmColors.pink, size: 20),
+        trailing: Icon(Icons.open_in_new, color: MmPalette.of(context).accent, size: 20),
         onTap: () =>
             launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication),
       );
@@ -31,13 +31,13 @@ class CreditsScreen extends StatelessWidget {
             children: [
               MmCard(
                 child: Column(children: [
-                  _link(t.creditsGame, 'https://ddlc.moe'),
-                  _link(t.creditsMas, 'https://www.monikaafterstory.com'),
+                  _link(context, t.creditsGame, 'https://ddlc.moe'),
+                  _link(context, t.creditsMas, 'https://www.monikaafterstory.com'),
                 ]),
               ),
               MmCard(
                 child: Column(children: [
-                  _link(t.creditsMadeBy, 'https://github.com/dtk-dev03'),
+                  _link(context, t.creditsMadeBy, 'https://github.com/dtk-dev03'),
                   ListTile(title: Text(t.creditsLines)),
                   ListTile(title: Text(t.creditsLogo)),
                 ]),
@@ -64,7 +64,7 @@ class CreditsScreen extends StatelessWidget {
               const SizedBox(height: 24),
               Text(t.aiNote,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(fontSize: 11, color: Colors.black45)),
+                  style: TextStyle(fontSize: 11, color: MmPalette.of(context).muted)),
             ],
           ),
         ),

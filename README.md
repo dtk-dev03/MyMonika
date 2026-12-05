@@ -28,6 +28,8 @@ This repository contains **no DDLC or MAS art**. Fan works may not bundle offici
 2. Copy the pack to your phone.
 3. Open it in the MyMonika app.
 
+The game's three interface fonts (Riffic, Aller, Halogen) are also copied from your own install into your pack, the same way MAS uses them from your DDLC copy. Until a pack is imported, the app uses free lookalike fonts (Fredoka, Nunito and Gaegu, SIL Open Font License).
+
 Sprite packs you have installed in MAS (outfits, hairstyles, accessories) are included in your own pack, and their creators are credited in the app.
 
 ## Repository layout

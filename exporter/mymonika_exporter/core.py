@@ -25,7 +25,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Iterable, Optional
 
-EXPORTER_VERSION = "0.1.4"
+EXPORTER_VERSION = "0.1.5"
 PACK_FORMAT = 1
 
 # Folders (relative to the DDLC folder) that go into the pack.
@@ -376,6 +376,61 @@ class PackResult:
     player: Optional[dict] = None
 
 
+# The three interface fonts the game uses. They live inside DDLC's own
+# fonts.rpa archive; we copy them from the user's own install into their
+# personal pack, the same way MAS uses them from the user's DDLC copy.
+GAME_FONTS = {
+    "gui/font/RifficFree-Bold.ttf": "title",   # menus and name tags
+    "gui/font/Aller_Rg.ttf": "text",           # dialogue
+    "gui/font/Halogen.ttf": "hand",            # settings options
+}
+
+
+class _IndexUnpickler(pickle.Unpickler):
+    """An RPA index only holds dicts, lists, tuples, strings and numbers."""
+
+    _ALLOWED = {("__builtin__", "bytes"), ("builtins", "bytes"), ("_codecs", "encode")}
+
+    def find_class(self, module, name):
+        if (module, name) in self._ALLOWED:
+            return super().find_class(module, name)
+        raise pickle.UnpicklingError(f"unexpected object in archive index: {module}.{name}")
+
+
+def read_game_fonts(ddlc: Path) -> dict[str, bytes]:
+    """Return {pack path: font bytes} for the game's interface fonts.
+
+    Reads DDLC's fonts.rpa (Ren'Py archive, RPA-3.0) without extracting
+    anything else. Missing archive or fonts are skipped quietly.
+    """
+    rpa = Path(ddlc) / "game" / "fonts.rpa"
+    out: dict[str, bytes] = {}
+    if not rpa.is_file():
+        return out
+    try:
+        with rpa.open("rb") as f:
+            header = f.readline().decode("ascii", "replace").split()
+            if not header or header[0] != "RPA-3.0":
+                return out
+            offset, key = int(header[1], 16), int(header[2], 16)
+            f.seek(offset)
+            index = _IndexUnpickler(io.BytesIO(zlib.decompress(f.read())),
+                                   encoding="bytes").load()
+            for name, entries in index.items():
+                name = name.decode() if isinstance(name, bytes) else name
+                if name not in GAME_FONTS:
+                    continue
+                start, length = entries[0][0] ^ key, entries[0][1] ^ key
+                prefix = entries[0][2] if len(entries[0]) > 2 else b""
+                prefix = prefix.encode("latin-1") if isinstance(prefix, str) else prefix
+                f.seek(start)
+                data = prefix + f.read(length - len(prefix))
+                out["assets/fonts/" + Path(name).name] = data
+    except Exception:
+        return {}
+    return out
+
+
 def _iter_pack_files(ddlc: Path) -> Iterable[tuple[Path, str]]:
     ddlc = Path(ddlc)
     for rel in PACK_FILES:
@@ -426,8 +481,16 @@ def build_pack(ddlc: Path, out_file: Path, player: Optional[dict] = None,
             if n % 50 == 0 or n == len(files):
                 report(f"Packing files… {n}/{len(files)}", 0.10 + 0.85 * n / max(1, len(files)))
 
+        report("Copying the game's fonts…", 0.96)
+        fonts = read_game_fonts(ddlc)
+        for arc, data in fonts.items():
+            z.writestr(arc, data, compress_type=zipfile.ZIP_DEFLATED)
+            index.append({"path": arc, "size": len(data),
+                          "sha1": hashlib.sha1(data).hexdigest()})
+
         manifest = {
             "format": PACK_FORMAT,
+            "fonts": {Path(a).name: GAME_FONTS["gui/font/" + Path(a).name] for a in fonts},
             "exporter": EXPORTER_VERSION,
             "created": _dt.datetime.now().isoformat(timespec="seconds"),
             "mas_version": mas_version(ddlc),

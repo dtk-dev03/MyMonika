@@ -48,5 +48,10 @@
   "creditsSpritePacks": "Die Ersteller der Sprite-Packs erscheinen hier, sobald du dein Monika-Paket importierst.",
   "licenses": "Lizenzen",
   "aiNote": "Code mit Hilfe von Claude geschrieben, einem KI-Programmierassistenten.",
-  "linesEnglishOnly": "Monikas Sätze gibt es vorerst auf Englisch."
+  "linesEnglishOnly": "Monikas Sätze gibt es vorerst auf Englisch.",
+  "settingsAppearance": "Aussehen",
+  "uiPhone": "Wie das Handy",
+  "uiLight": "Hell",
+  "uiDark": "Dunkel",
+  "uiDayNight": "Nachts dunkel"
 }

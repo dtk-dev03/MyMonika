@@ -48,5 +48,10 @@
   "creditsSpritePacks": "Sprite pack creators are listed here once you import your Monika pack.",
   "licenses": "Licenses",
   "aiNote": "Code written with the help of Claude, an AI coding assistant.",
-  "linesEnglishOnly": "Monika's lines are in English for now."
+  "linesEnglishOnly": "Monika's lines are in English for now.",
+  "settingsAppearance": "Look",
+  "uiPhone": "Like the phone",
+  "uiLight": "Light",
+  "uiDark": "Dark",
+  "uiDayNight": "Dark at night"
 }

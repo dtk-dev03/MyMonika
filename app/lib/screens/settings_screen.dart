@@ -95,6 +95,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
     if (mounted) setState(() {});
   }
 
+  Widget _notifRow(String label, bool on, TimeOfDay at, VoidCallback toggle,
+      VoidCallback pickTime) {
+    return Row(children: [
+      Expanded(child: MmCheck(label: label, selected: on, onTap: toggle)),
+      if (on)
+        TextButton(
+          onPressed: pickTime,
+          child: Text(at.format(context),
+              style: TextStyle(
+                  fontFamily: MmFonts.hand,
+                  fontSize: 22,
+                  color: MmPalette.of(context).accent)),
+        ),
+      const SizedBox(width: 8),
+    ]);
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
@@ -106,6 +123,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
       TimeMode.day: t.timeDay,
       TimeMode.sunset: t.timeSunset,
       TimeMode.night: t.timeNight,
+    };
+    final uiNames = {
+      UiMode.phone: t.uiPhone,
+      UiMode.light: t.uiLight,
+      UiMode.dark: t.uiDark,
+      UiMode.dayNight: t.uiDayNight,
     };
     return Scaffold(
       appBar: AppBar(title: Text(t.settings)),
@@ -128,7 +151,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         labelText: t.settingsPlayer,
                         suffixIcon: IconButton(
                           tooltip: t.save,
-                          icon: const Icon(Icons.check, color: MmColors.pink),
+                          icon: Icon(Icons.check, color: MmPalette.of(context).accent),
                           onPressed: _saveName,
                         ),
                       ),
@@ -139,7 +162,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     subtitle: Text(bday == null
                         ? t.notSet
                         : DateFormat.MMMMd(lang).format(bday)),
-                    trailing: const Icon(Icons.cake, color: MmColors.pink),
+                    trailing: Icon(Icons.cake, color: MmPalette.of(context).accent),
                     onTap: _pickBirthday,
                   ),
                 ]),
@@ -162,56 +185,49 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         onChanged: (v) => s.setLocale(v),
                       ),
                       Text(t.linesEnglishOnly,
-                          style: const TextStyle(fontSize: 13, color: Colors.black54)),
+                          style: TextStyle(fontSize: 13, color: MmPalette.of(context).muted)),
                     ],
                   ),
+                ),
+              ),
+              MmCard(
+                title: t.settingsAppearance,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  child: Wrap(children: [
+                    for (final m in UiMode.values)
+                      MmCheck(
+                        label: uiNames[m]!,
+                        selected: s.uiMode == m,
+                        onTap: () => s.setUiMode(m),
+                      ),
+                  ]),
                 ),
               ),
               MmCard(
                 title: t.settingsTimeOfDay,
                 child: Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                      for (final m in TimeMode.values)
-                        ChoiceChip(
-                          label: Text(timeNames[m]!),
-                          selected: s.timeMode == m,
-                          selectedColor: MmColors.pinkLight,
-                          onSelected: (_) async {
-                            await s.setTimeMode(m);
-                            setState(() {});
-                          },
-                        ),
-                    ],
-                  ),
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  child: Wrap(children: [
+                    for (final m in TimeMode.values)
+                      MmCheck(
+                        label: timeNames[m]!,
+                        selected: s.timeMode == m,
+                        onTap: () async {
+                          await s.setTimeMode(m);
+                          setState(() {});
+                        },
+                      ),
+                  ]),
                 ),
               ),
               MmCard(
                 title: t.settingsNotifications,
                 child: Column(children: [
-                  SwitchListTile(
-                    title: Text(t.goodMorningMessage),
-                    subtitle: Text(s.morningTime.format(context)),
-                    value: s.morningOn,
-                    onChanged: (v) => _toggle(true, v),
-                  ),
-                  if (s.morningOn)
-                    TextButton(
-                        onPressed: () => _pickTime(true),
-                        child: Text(s.morningTime.format(context))),
-                  SwitchListTile(
-                    title: Text(t.goodNightMessage),
-                    subtitle: Text(s.bedtime.format(context)),
-                    value: s.nightOn,
-                    onChanged: (v) => _toggle(false, v),
-                  ),
-                  if (s.nightOn)
-                    TextButton(
-                        onPressed: () => _pickTime(false),
-                        child: Text(s.bedtime.format(context))),
+                  _notifRow(t.goodMorningMessage, s.morningOn, s.morningTime,
+                      () => _toggle(true, !s.morningOn), () => _pickTime(true)),
+                  _notifRow(t.goodNightMessage, s.nightOn, s.bedtime,
+                      () => _toggle(false, !s.nightOn), () => _pickTime(false)),
                   Padding(
                     padding: const EdgeInsets.all(12),
                     child: MmButton(

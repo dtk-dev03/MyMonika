@@ -8,6 +8,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// Which sky to show behind Monika.
 enum TimeMode { auto, sunrise, day, sunset, night }
 
+/// Light or dark look. [dayNight] turns dark at night, like MAS's
+/// day/night interface option.
+enum UiMode { phone, light, dark, dayNight }
+
 /// All settings the user can change, saved on the phone.
 class AppState extends ChangeNotifier {
   AppState(this._p);
@@ -95,6 +99,26 @@ class AppState extends ChangeNotifier {
     if (h >= 7 && h < 18) return TimeMode.day;
     if (h >= 18 && h < 20) return TimeMode.sunset;
     return TimeMode.night;
+  }
+
+  // --- light / dark look ---------------------------------------------------
+  UiMode get uiMode => UiMode.values[(_p.getInt('uiMode') ?? 0).clamp(0, 3)];
+  Future<void> setUiMode(UiMode m) async {
+    await _p.setInt('uiMode', m.index);
+    notifyListeners();
+  }
+
+  ThemeMode get themeMode {
+    switch (uiMode) {
+      case UiMode.light:
+        return ThemeMode.light;
+      case UiMode.dark:
+        return ThemeMode.dark;
+      case UiMode.dayNight:
+        return currentSky == TimeMode.night ? ThemeMode.dark : ThemeMode.light;
+      case UiMode.phone:
+        return ThemeMode.system;
+    }
   }
 
   // --- notifications -----------------------------------------------------

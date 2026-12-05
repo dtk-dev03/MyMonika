@@ -4,7 +4,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme.dart';
 
-/// Rounded white button with a pink border, in the game's menu style.
+/// A menu entry in the game's style: white text with a pink outline,
+/// no box around it. [filled] gives it a soft pink pill for emphasis.
 class MmButton extends StatelessWidget {
   const MmButton({
     super.key,
@@ -12,42 +13,42 @@ class MmButton extends StatelessWidget {
     required this.onPressed,
     this.icon,
     this.filled = false,
+    this.size = 22,
   });
 
   final String label;
   final VoidCallback? onPressed;
   final IconData? icon;
   final bool filled;
+  final double size;
 
   @override
   Widget build(BuildContext context) {
-    final fg = filled ? Colors.white : MmColors.pink;
-    return Material(
-      color: filled ? MmColors.pink : Colors.white,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(22),
-        side: const BorderSide(color: MmColors.pink, width: 3),
-      ),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(22),
-        splashColor: MmColors.pinkLight,
-        onTap: onPressed,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (icon != null) ...[
-                Icon(icon, color: fg, size: 20),
-                const SizedBox(width: 8),
-              ],
-              Flexible(
-                child: Text(label,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                        color: fg, fontWeight: FontWeight.w800, fontSize: 16)),
+    final p = MmPalette.of(context);
+    return Semantics(
+      button: true,
+      label: label,
+      child: Material(
+        color: filled ? p.accentSoft : Colors.transparent,
+        shape: const StadiumBorder(),
+        child: InkWell(
+          customBorder: const StadiumBorder(),
+          splashColor: p.accentSoft,
+          onTap: onPressed,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+            child: ExcludeSemantics(
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (icon != null) ...[
+                    Icon(icon, color: p.accent, size: size * 0.9),
+                    const SizedBox(width: 6),
+                  ],
+                  Flexible(child: OutlinedLabel(label, size: size)),
+                ],
               ),
-            ],
+            ),
           ),
         ),
       ),
@@ -55,7 +56,7 @@ class MmButton extends StatelessWidget {
   }
 }
 
-/// White rounded card with a pink border, used on settings pages.
+/// A settings section: an outlined heading over a soft see-through panel.
 class MmCard extends StatelessWidget {
   const MmCard({super.key, required this.child, this.title});
   final Widget child;
@@ -63,27 +64,78 @@ class MmCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 14),
-      decoration: BoxDecoration(
-        color: const Color(0xF2FFFFFF),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: MmColors.pinkLight, width: 3),
-      ),
+    final p = MmPalette.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 18),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (title != null)
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-              child: Text(title!,
-                  style: const TextStyle(
-                      color: MmColors.pink,
-                      fontWeight: FontWeight.w900,
-                      fontSize: 18)),
+              padding: const EdgeInsets.only(left: 6, bottom: 4),
+              child: Semantics(
+                header: true,
+                child: OutlinedLabel(title!, size: 24, align: TextAlign.left),
+              ),
             ),
-          child,
+          Container(
+            decoration: BoxDecoration(
+              color: p.panel,
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: child,
+          ),
         ],
+      ),
+    );
+  }
+}
+
+/// A toggle like the game's settings: handwritten label, an "X" in
+/// front when it's on, pink when on and grey when off.
+class MmCheck extends StatelessWidget {
+  const MmCheck({
+    super.key,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = MmPalette.of(context);
+    final color = selected ? p.accent : p.muted;
+    return Semantics(
+      checked: selected,
+      button: true,
+      label: label,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(8),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+          child: ExcludeSemantics(
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SizedBox(
+                  width: 26,
+                  child: Text(selected ? '✕' : '',
+                      style: TextStyle(color: color, fontSize: 20)),
+                ),
+                Flexible(
+                  child: Text(label,
+                      style: TextStyle(
+                          fontFamily: MmFonts.hand, fontSize: 22, color: color)),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

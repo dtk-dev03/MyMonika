@@ -48,5 +48,10 @@
   "creditsSpritePacks": "导入莫妮卡资源包后，立绘包作者会显示在这里。",
   "licenses": "许可证",
   "aiNote": "代码在 AI 编程助手 Claude 的帮助下编写。",
-  "linesEnglishOnly": "莫妮卡的台词目前只有英文。"
+  "linesEnglishOnly": "莫妮卡的台词目前只有英文。",
+  "settingsAppearance": "外观",
+  "uiPhone": "跟随手机",
+  "uiLight": "浅色",
+  "uiDark": "深色",
+  "uiDayNight": "夜间深色"
 }

@@ -69,7 +69,7 @@ class _OutfitsScreenState extends State<OutfitsScreen> {
                   for (var i = 0; i < slots.length; i++)
                     ListTile(
                       leading: CircleAvatar(
-                        backgroundColor: MmColors.pinkLight,
+                        backgroundColor: MmPalette.of(context).accentSoft,
                         child: Text('${i + 1}',
                             style: const TextStyle(
                                 color: Colors.white,
@@ -77,9 +77,9 @@ class _OutfitsScreenState extends State<OutfitsScreen> {
                       ),
                       title: Text(slots[i].isEmpty ? t.emptySlot : slots[i],
                           style: TextStyle(
-                              color: slots[i].isEmpty ? Colors.black45 : null)),
+                              color: slots[i].isEmpty ? MmPalette.of(context).muted : null)),
                       trailing:
-                          const Icon(Icons.edit_outlined, color: MmColors.pink),
+                          Icon(Icons.edit_outlined, color: MmPalette.of(context).accent),
                       onTap: () => _editSlot(i),
                     ),
                 ]),
@@ -93,7 +93,7 @@ class _OutfitsScreenState extends State<OutfitsScreen> {
                       Padding(
                         padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
                         child: Text(t.noPresets,
-                            style: const TextStyle(color: Colors.black45)),
+                            style: TextStyle(color: MmPalette.of(context).muted)),
                       ),
                     for (final e in presets.entries)
                       ListTile(

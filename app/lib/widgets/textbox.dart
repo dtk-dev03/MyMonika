@@ -5,9 +5,11 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import '../theme.dart';
+import 'polka_dots.dart';
 
-/// A dialogue box in the style of the game: name tag, soft pink box,
-/// text that types itself out, and a small bouncing arrow when done.
+/// A dialogue box in the style of the game: a pink box with soft polka
+/// dots, a name tag on top, white outlined text that types itself out,
+/// and a small arrow when the line is finished.
 class MonikaTextbox extends StatefulWidget {
   const MonikaTextbox({
     super.key,
@@ -75,7 +77,12 @@ class _MonikaTextboxState extends State<MonikaTextbox>
 
   @override
   Widget build(BuildContext context) {
-    final visible = widget.text.substring(0, _shown.clamp(0, widget.text.length));
+    final p = MmPalette.of(context);
+    final visible =
+        widget.text.substring(0, _shown.clamp(0, widget.text.length));
+    // Reserve space for the full line so the box doesn't jump while typing.
+    final style = TextStyle(
+        fontFamily: MmFonts.text, fontSize: 17, height: 1.35, letterSpacing: 0.2);
     return Semantics(
       label: '${widget.speaker}: ${widget.text}',
       button: true,
@@ -85,70 +92,90 @@ class _MonikaTextboxState extends State<MonikaTextbox>
           clipBehavior: Clip.none,
           children: [
             Container(
-              margin: const EdgeInsets.only(top: 18),
-              constraints: const BoxConstraints(minHeight: 120),
+              margin: const EdgeInsets.only(top: 22),
               width: double.infinity,
-              padding: const EdgeInsets.fromLTRB(20, 26, 20, 26),
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
+                gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [Color(0xF2FFFFFF), Color(0xF2FFE6F4)],
+                  colors: [p.boxTop, p.boxBottom],
                 ),
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: MmColors.pink, width: 3),
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: p.boxBorder, width: 2),
                 boxShadow: const [
-                  BoxShadow(color: Color(0x33BB5599), blurRadius: 10),
+                  BoxShadow(color: Color(0x33000000), blurRadius: 8),
                 ],
               ),
-              child: ExcludeSemantics(
-                child: Text(visible,
-                    style: const TextStyle(
-                        fontSize: 17, height: 1.35, color: MmColors.text)),
+              clipBehavior: Clip.antiAlias,
+              child: CustomPaint(
+                painter: DotsPainter(color: p.boxDot, spacing: 56, radius: 13),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(18, 24, 18, 26),
+                  child: ExcludeSemantics(
+                    child: Stack(children: [
+                      Opacity(
+                          opacity: 0,
+                          child: _Dialogue(widget.text, style, p)),
+                      _Dialogue(visible, style, p),
+                    ]),
+                  ),
+                ),
               ),
             ),
             Positioned(
-              left: 18,
+              left: 22,
               top: 0,
               child: Container(
                 padding:
-                    const EdgeInsets.symmetric(horizontal: 18, vertical: 5),
+                    const EdgeInsets.symmetric(horizontal: 22, vertical: 3),
                 decoration: BoxDecoration(
-                  color: MmColors.pinkLight,
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: MmColors.pink, width: 3),
+                  color: p.boxTop,
+                  borderRadius: const BorderRadius.vertical(
+                      top: Radius.circular(10), bottom: Radius.circular(4)),
+                  border: Border.all(color: p.boxBorder, width: 2),
                 ),
                 child: ExcludeSemantics(
-                  child: Text(widget.speaker,
-                      style: const TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w900,
-                          fontSize: 16,
-                          shadows: [
-                            Shadow(color: MmColors.pink, blurRadius: 2),
-                            Shadow(
-                                color: MmColors.pink,
-                                offset: Offset(1, 1),
-                                blurRadius: 1),
-                          ])),
+                  child: OutlinedLabel(widget.speaker, size: 19),
                 ),
               ),
             ),
             if (_done)
               Positioned(
-                right: 16,
-                bottom: 6,
+                right: 14,
+                bottom: 8,
                 child: AnimatedBuilder(
                   animation: _bob,
                   builder: (_, child) => Transform.translate(
-                      offset: Offset(0, _bob.value * 4), child: child),
-                  child: const Icon(Icons.arrow_drop_down,
-                      color: MmColors.pink, size: 28),
+                      offset: Offset(_bob.value * 3, 0), child: child),
+                  child: const Icon(Icons.play_arrow_rounded,
+                      color: Colors.white, size: 22),
                 ),
               ),
           ],
         ),
       ),
     );
+  }
+}
+
+/// White dialogue text with a dark outline, like the game.
+class _Dialogue extends StatelessWidget {
+  const _Dialogue(this.text, this.style, this.p);
+  final String text;
+  final TextStyle style;
+  final MmPalette p;
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(children: [
+      Text(text,
+          style: style.copyWith(
+              foreground: Paint()
+                ..style = PaintingStyle.stroke
+                ..strokeWidth = 3.5
+                ..strokeJoin = StrokeJoin.round
+                ..color = p.dialogueOutline)),
+      Text(text, style: style.copyWith(color: Colors.white)),
+    ]);
   }
 }

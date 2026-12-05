@@ -8,6 +8,8 @@
 
 import 'package:flutter_localizations/flutter_localizations.dart'
     show GlobalWidgetsLocalizations;
+import 'package:flutter/foundation.dart' show LicenseRegistry, LicenseEntryWithLineBreaks;
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
 
 import 'app_state.dart';
@@ -20,6 +22,12 @@ import 'theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  for (final f in ['Fredoka', 'Nunito', 'Gaegu']) {
+    LicenseRegistry.addLicense(() async* {
+      yield LicenseEntryWithLineBreaks(
+          ['$f font'], await rootBundle.loadString('assets/fonts/OFL-$f.txt'));
+    });
+  }
   final state = await AppState.load();
   final lines = await Lines.load(state);
   try {
@@ -40,7 +48,25 @@ class MyMonikaApp extends StatefulWidget {
   State<MyMonikaApp> createState() => _MyMonikaAppState();
 }
 
-class _MyMonikaAppState extends State<MyMonikaApp> {
+class _MyMonikaAppState extends State<MyMonikaApp> with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  // Re-check day or night when the app comes back to the front.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) setState(() {});
+  }
+
   /// True only right after the notice was accepted for the first time.
   bool _justAccepted = false;
 
@@ -53,7 +79,9 @@ class _MyMonikaAppState extends State<MyMonikaApp> {
         return MaterialApp(
           title: 'MyMonika',
           debugShowCheckedModeBanner: false,
-          theme: buildTheme(),
+          theme: buildTheme(Brightness.light),
+          darkTheme: buildTheme(Brightness.dark),
+          themeMode: s.themeMode,
           locale: s.locale,
           supportedLocales: AppLocalizations.supportedLocales,
           localizationsDelegates: const [

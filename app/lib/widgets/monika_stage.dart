@@ -38,7 +38,7 @@ class MonikaStage extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: MmColors.pink, width: 3),
+          border: Border.all(color: MmPalette.of(context).accent, width: 3),
         ),
         clipBehavior: Clip.antiAlias,
         child: LayoutBuilder(builder: (context, box) {
@@ -86,7 +86,7 @@ class MonikaStage extends StatelessWidget {
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 12,
-                    color: night ? Colors.white70 : MmColors.text,
+                    color: night ? Colors.white70 : MmPalette.of(context).text,
                   ),
                 ),
               ),

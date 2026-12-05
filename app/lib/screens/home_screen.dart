@@ -124,7 +124,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   const Spacer(),
                   IconButton(
                     tooltip: t.settings,
-                    icon: const Icon(Icons.settings, color: MmColors.pink),
+                    icon: Icon(Icons.settings, color: MmPalette.of(context).accent),
                     onPressed: () => _open(SettingsScreen(
                         state: s,
                         lines: widget.lines,

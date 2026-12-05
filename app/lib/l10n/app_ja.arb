@@ -48,5 +48,10 @@
   "creditsSpritePacks": "モニカパックを読み込むと、スプライトパックの作者がここに表示されます。",
   "licenses": "ライセンス",
   "aiNote": "コードはAIコーディングアシスタントのClaudeの助けを借りて書かれました。",
-  "linesEnglishOnly": "モニカのセリフは今のところ英語のみです。"
+  "linesEnglishOnly": "モニカのセリフは今のところ英語のみです。",
+  "settingsAppearance": "見た目",
+  "uiPhone": "スマホに合わせる",
+  "uiLight": "ライト",
+  "uiDark": "ダーク",
+  "uiDayNight": "夜はダーク"
 }

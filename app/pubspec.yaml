@@ -70,6 +70,23 @@ flutter:
   assets:
     - assets/logo.png
     - assets/lines/
+    - assets/fonts/
+
+  # Free lookalike fonts (SIL Open Font License, see assets/fonts/OFL-*.txt).
+  # The game's own fonts are loaded from the user's personal Monika pack.
+  fonts:
+    - family: MmTitle
+      fonts:
+        - asset: assets/fonts/Fredoka-SemiBold.ttf
+          weight: 600
+    - family: MmText
+      fonts:
+        - asset: assets/fonts/Nunito-Regular.ttf
+        - asset: assets/fonts/Nunito-Bold.ttf
+          weight: 700
+    - family: MmHand
+      fonts:
+        - asset: assets/fonts/Gaegu-Regular.ttf
 
   # To add assets to your application, add an assets section, like this:
   # assets:

@@ -31,8 +31,8 @@ class NoticeScreen extends StatelessWidget {
                   const SizedBox(height: 12),
                   OutlinedLabel(t.appTitle, size: 34),
                   Text(t.tagline,
-                      style: const TextStyle(
-                          color: MmColors.pink, fontStyle: FontStyle.italic)),
+                      style: TextStyle(
+                          color: MmPalette.of(context).accent, fontStyle: FontStyle.italic)),
                   const SizedBox(height: 24),
                   MmCard(
                     title: t.noticeTitle,
@@ -45,10 +45,10 @@ class NoticeScreen extends StatelessWidget {
                   TextButton.icon(
                     onPressed: () => launchUrl(Uri.parse('https://ddlc.moe'),
                         mode: LaunchMode.externalApplication),
-                    icon: const Icon(Icons.open_in_new, color: MmColors.pink),
+                    icon: Icon(Icons.open_in_new, color: MmPalette.of(context).accent),
                     label: Text(t.noticeLink,
-                        style: const TextStyle(
-                            color: MmColors.pink,
+                        style: TextStyle(
+                            color: MmPalette.of(context).accent,
                             decoration: TextDecoration.underline)),
                   ),
                   const SizedBox(height: 16),

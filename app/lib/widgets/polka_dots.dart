@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme.dart';
 
-/// Slowly drifting polka-dot background, drawn in code.
+/// Big, slowly drifting polka dots, drawn in code.
 class PolkaDotBackground extends StatefulWidget {
   const PolkaDotBackground({super.key, required this.child});
   final Widget child;
@@ -17,7 +17,7 @@ class _PolkaDotBackgroundState extends State<PolkaDotBackground>
     with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(
     vsync: this,
-    duration: const Duration(seconds: 8),
+    duration: const Duration(seconds: 14),
   )..repeat();
 
   @override
@@ -28,16 +28,18 @@ class _PolkaDotBackgroundState extends State<PolkaDotBackground>
 
   @override
   Widget build(BuildContext context) {
-    final reduce = MediaQuery.of(context).disableAnimations;
+    final p = MmPalette.of(context);
+    final still = MediaQuery.of(context).disableAnimations;
     return Stack(
       fit: StackFit.expand,
       children: [
-        const ColoredBox(color: Colors.white),
+        ColoredBox(color: p.background),
         RepaintBoundary(
           child: AnimatedBuilder(
             animation: _c,
             builder: (_, _) => CustomPaint(
-              painter: _DotsPainter(reduce ? 0 : _c.value),
+              painter: DotsPainter(
+                  color: p.dot, t: still ? 0 : _c.value, spacing: 120, radius: 26),
             ),
           ),
         ),
@@ -47,27 +49,33 @@ class _PolkaDotBackgroundState extends State<PolkaDotBackground>
   }
 }
 
-class _DotsPainter extends CustomPainter {
-  _DotsPainter(this.t);
-  final double t;
-  static const spacing = 48.0;
-  static const radius = 11.0;
+/// Staggered polka-dot grid; also used inside the textbox.
+class DotsPainter extends CustomPainter {
+  DotsPainter({
+    required this.color,
+    this.t = 0,
+    this.spacing = 120,
+    this.radius = 26,
+  });
+
+  final Color color;
+  final double t, spacing, radius;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()..color = MmColors.pinkPale;
+    final paint = Paint()..color = color;
     final shift = t * spacing;
     var row = 0;
     for (var y = -spacing; y < size.height + spacing; y += spacing / 2) {
       final xOff = row.isEven ? 0.0 : spacing / 2;
       for (var x = -spacing; x < size.width + spacing; x += spacing) {
-        canvas.drawCircle(
-            Offset(x + xOff + shift, y + shift / 2), radius, paint);
+        canvas.drawCircle(Offset(x + xOff + shift, y + shift / 2), radius, paint);
       }
       row++;
     }
   }
 
   @override
-  bool shouldRepaint(_DotsPainter old) => old.t != t;
+  bool shouldRepaint(DotsPainter old) =>
+      old.t != t || old.color != color || old.spacing != spacing;
 }
