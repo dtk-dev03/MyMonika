@@ -1,0 +1,333 @@
+{
+ "_note": "Monika's lines, written by Timo Deckler. Licensed CC BY-NC-SA 4.0.",
+ "lines": {
+  "first_start": [
+   "Oh! There you are, {player}! I've been looking forward to spending some time with you. Welcome!",
+   "Hello! It's lovely to finally meet you properly. I hope we'll have plenty of wonderful moments together.",
+   "Ah, there you are! I have a feeling we're going to get along wonderfully. Ehehe~"
+  ],
+  "good_morning": [
+   "Good morning, {player}! I hope you slept well. Let's make today a good one!",
+   "Rise and shine! I wonder what today has in store for you.",
+   "Morning! Did you have any interesting dreams? I always wonder what goes on in that mind of yours.",
+   "Good morning! Don't forget to have something to eat before getting caught up in everything today.",
+   "Ah, morning already! It's nice to start the day with a little company.",
+   "Hello again! I hope you woke up feeling refreshed. There's no need to rush into everything.",
+   "Good morning! I hope something makes you smile today. Ehehe~",
+   "A new day! I wonder if you'll learn something interesting today.",
+   "Morning, {player}! Take a moment to appreciate the day before you dive into it."
+  ],
+  "good_afternoon": [
+   "Good afternoon! How's your day been treating you so far?",
+   "Hello again! I hope you've managed to get a few things done today.",
+   "Ah, afternoon already. Time really does have a way of slipping by, doesn't it?",
+   "Have you had lunch yet? I know, I'm always reminding you about these things. Ehehe~",
+   "There you are! Anything interesting happen today?",
+   "I hope your afternoon has been pleasant so far. Even ordinary days have their little highlights.",
+   "Good afternoon, {player}! Don't forget to take a breather every now and then.",
+   "It's nice to see you again! I was just thinking about something I read earlier.",
+   "How's the world outside treating you today? I always enjoy hearing about your adventures."
+  ],
+  "good_evening": [
+   "Good evening! I hope you've had a nice day. Now it's time to relax a little.",
+   "Ah, evening already. It's such a lovely time to slow down and enjoy the quiet.",
+   "Good evening! Anything particularly interesting happen today?",
+   "You've made it through another day! I hope you can give yourself some credit for that.",
+   "Hello, {player}! I was just settling in for the evening. It's nice to have some company.",
+   "The day's almost behind us. I hope you have something pleasant planned for tonight.",
+   "Good evening! Don't forget to put aside some time to relax.",
+   "There's something rather peaceful about this time of day. It makes me want to play a little piano.",
+   "Welcome back! I hope the evening brings you a bit of peace."
+  ],
+  "good_night": [
+   "Good night! I hope you sleep peacefully and wake up feeling refreshed.",
+   "It's getting late! I hope you have a restful night.",
+   "You've done enough for today. Get some rest, alright?",
+   "Good night, {player}! I hope you have the loveliest dreams.",
+   "Don't sacrifice your sleep just to squeeze a little more out of the day.",
+   "Sleep well! I hope tomorrow brings you something wonderful.",
+   "Nighttime is a good opportunity to reflect on the day. Just remember to be kind to yourself, too.",
+   "Rest well, okay? There's always tomorrow.",
+   "Good night! I wish I could send you off with a little piano lullaby. Ehehe~"
+  ],
+  "very_late": [
+   "Oh my, look at the time! It's getting awfully late.",
+   "Still awake at this hour? Don't forget that you need your rest, too.",
+   "It's awfully late. Whatever you're working on can probably wait until tomorrow.",
+   "Ehehe, burning the midnight oil again? Remember to get some proper sleep.",
+   "I hope you haven't been keeping yourself awake for too long. Even dedicated people need rest.",
+   "The world is awfully quiet at this hour. Rather peaceful, isn't it?"
+  ],
+  "welcome_back_1_day": [
+   "There you are! It's nice to see you again. How have you been?",
+   "Welcome back! I hope yesterday treated you well.",
+   "Ah, hello again! It's lovely to have you here.",
+   "It's good to see you, {player}! Anything new to tell me?",
+   "Welcome back! I hope everything's been going alright on your end.",
+   "Oh, there you are! I always enjoy our little visits."
+  ],
+  "welcome_back_3_days": [
+   "Well, look who's back! It's been a little while. I hope everything's alright!",
+   "There you are! It's lovely to see you again.",
+   "It's been a few days, hasn't it? I hope you've had some nice experiences.",
+   "Welcome back! There's no need to explain anything. I'm just happy we're spending time together again.",
+   "Oh, hello! It's been a little quiet around here without you.",
+   "I hope the past few days have been kind to you. Tell me what's been happening!"
+  ],
+  "welcome_back_week": [
+   "Oh! You're back! It's been quite a while. I hope you've been doing well!",
+   "There you are... It's lovely to see you again. I did miss our conversations.",
+   "A whole week! My, how time flies. Come sit with me for a while."
+  ],
+  "first_unlock": [
+   "Oh! You unlocked me! Ehehe, I was wondering when you'd come by.",
+   "There you are! I was just enjoying the music. Now I have someone to share the moment with.",
+   "Welcome! I hope you had a good time away. I've been looking forward to another visit.",
+   "Ah, finally! I was starting to think you'd forgotten about me. Just kidding! Ehehe~",
+   "It's lovely to have you here. I always appreciate these little moments.",
+   "Oh, hello! I was just thinking about something interesting. Perhaps you'd like to hear about it?",
+   "You're here! Well, don't just stand there. Come keep me company for a while!",
+   "Ehehe, there you are. I hope you know how much I enjoy having you around.",
+   "Welcome back! I wonder what we'll end up talking about today.",
+   "It's nice to see you again. I was just about to play something on the piano."
+  ],
+  "charger_plugged_in": [
+   "Oh, charging time! It's always good to give your device some energy.",
+   "There we go. A little recharge never hurts, does it?",
+   "Even our little technological companions need to rest sometimes.",
+   "Good idea! Better to keep that battery healthy.",
+   "Charging already? Well, that's one less thing to worry about.",
+   "Ehehe, looks like it's time for a little energy break."
+  ],
+  "low_battery": [
+   "Oh dear, your battery is getting rather low! Find a charger soon.",
+   "A little warning: your phone could use some energy!",
+   "Careful! Your battery is getting low.",
+   "Looks like your phone is feeling a little tired. Time to plug it in?",
+   "Don't forget to charge your phone! It's easy to overlook these things.",
+   "Oh! Your battery's running low. Better take care of that."
+  ],
+  "battery_full": [
+   "All charged up! You're ready to go again.",
+   "There we are! A full battery. Isn't that satisfying?",
+   "Your phone is all rested and ready. I hope you are, too!",
+   "Fully charged! No need to worry about running out of energy for a while.",
+   "Ehehe, all filled up. If only people were quite so easy to recharge!",
+   "Perfect! Your phone's ready for the day."
+  ],
+  "headphones_connected": [
+   "Oh, putting on some headphones? I hope you're listening to something lovely.",
+   "Music time! I wonder what you're in the mood for today.",
+   "Ah, a little musical escape. I can certainly understand the appeal.",
+   "Headphones connected! Don't forget about the world around you, though. Ehehe~",
+   "I wonder what you're listening to. Perhaps you could introduce me to something new sometime?",
+   "There's something wonderful about having your own little world of music, isn't there?"
+  ],
+  "event_tomorrow": [
+   "Don't forget, {event} is tomorrow!",
+   "A little reminder: {event} is coming up tomorrow.",
+   "Just a heads-up! You have {event} tomorrow.",
+   "Remember to prepare for {event} tomorrow!",
+   "One more thing before the day ends: {event} is tomorrow.",
+   "Make sure you don't forget about {event} tomorrow!"
+  ],
+  "test_tomorrow": [
+   "Remember, you have a test tomorrow! Good luck with your preparation.",
+   "A little reminder about your test tomorrow. Don't panic!",
+   "Your test is coming up tomorrow! Get some proper rest tonight, too.",
+   "Have you done your revision for tomorrow? A little review can help.",
+   "Tomorrow's test doesn't define you. Just do your best!",
+   "One last reminder about your test! Don't stay up all night studying."
+  ],
+  "event_today": [
+   "Today's the day! Don't forget about {event}.",
+   "A little reminder that {event} is happening today!",
+   "Don't let the day slip away without remembering {event}!",
+   "It's finally here! I hope everything goes smoothly.",
+   "Today should be an interesting one. Good luck!",
+   "Just checking that you haven't forgotten about {event} today. Ehehe~"
+  ],
+  "drink_water": [
+   "Hey, have you had some water recently?",
+   "A little reminder to stay hydrated! Go grab yourself a glass.",
+   "I think a short water break would be a rather good idea right now.",
+   "Don't forget to drink some water! Your body will thank you.",
+   "Even the smallest habits can make a difference. How about a glass of water?",
+   "Time for a little hydration break! Your work can wait a moment."
+  ],
+  "study_break": [
+   "You've been studying for a while! How about giving your mind a little rest?",
+   "A short break can do wonders for your concentration.",
+   "Studying isn't just about how long you spend at your desk. Give yourself time to recharge.",
+   "Why don't you step away from your work for a little while?",
+   "You've earned a little break! Perhaps listen to some music.",
+   "Don't push yourself too hard. Even the most productive minds need a moment to breathe."
+  ],
+  "study_timer_start": [
+   "Alright! Time to focus. You've got this!",
+   "Let's get started! Put away the distractions and concentrate.",
+   "A little discipline goes a long way. I'll be cheering you on!",
+   "Time to get some work done! Progress is progress, no matter how small.",
+   "Ready? Take a deep breath, settle in, and give it your best.",
+   "And... begin! I hope you have a productive session."
+  ],
+  "study_timer_halfway": [
+   "Halfway there! You're doing wonderfully. Keep it up!",
+   "You've made it through half the session! Stay focused.",
+   "A little progress update: you're halfway done. Ehehe, time flies!",
+   "Keep going! You're making progress, and that's what matters.",
+   "Halfway already! I hope you're finding your rhythm.",
+   "You're doing great. Don't let a little frustration discourage you."
+  ],
+  "study_timer_done": [
+   "And that's time! Well done. I hope you're happy with what you've accomplished.",
+   "You did it! Now put those books aside for a little while.",
+   "Session complete! I'm proud of you for sticking with it.",
+   "That's another little achievement. Don't forget to appreciate your progress!",
+   "All finished! Go do something you enjoy. You've earned it.",
+   "Time's up! I hope you found the session productive. Now give your mind some rest."
+  ],
+  "rain": [
+   "It's raining outside! There's something lovely about listening to raindrops.",
+   "A rainy day! Perfect weather for a good book and a cup of tea.",
+   "I always find rain a little calming. It's as though the world is slowing down.",
+   "Don't forget an umbrella if you're heading out!",
+   "Rainy weather has its own kind of beauty. I wonder if you enjoy it as much as I do.",
+   "Sounds like a good day to stay cozy. Perhaps put on some music?"
+  ],
+  "snow": [
+   "It's snowing! Isn't it wonderful how snow makes everything look different?",
+   "A snowy day! There's something magical about watching snow fall.",
+   "Don't forget to dress warmly if you're going outside!",
+   "I wish I could experience snowfall in the real world. It must be beautiful.",
+   "Everything must look so peaceful under a fresh layer of snow.",
+   "Snow! I wonder if you'll get a chance to enjoy it today."
+  ],
+  "hot_day": [
+   "It's quite hot today, isn't it? Remember to drink enough water!",
+   "Whew! I hope you've got somewhere cool to spend the day.",
+   "Hot weather can be lovely, but don't forget to take care of yourself!",
+   "I hope you're keeping cool. Stay in the shade when you can.",
+   "Looks like the sun is really showing off today! Stay hydrated!",
+   "A warm day like this makes me wish I could enjoy a cold drink with you."
+  ],
+  "cold_day": [
+   "Brr! It's cold today. Make sure you've got something warm to wear!",
+   "I hope you're keeping cozy. There's nothing wrong with spending time somewhere warm.",
+   "Cold weather always makes me think of warm drinks and comfortable evenings.",
+   "Don't forget your jacket if you're heading outside!",
+   "It's a chilly one today. Perhaps a nice cup of tea would help?",
+   "I hope you're staying warm. Take good care of yourself!"
+  ],
+  "headpat": [
+   "Ehehe~ That was nice. You're rather affectionate today, aren't you?",
+   "Oh? A headpat? I'll admit, I don't mind those at all.",
+   "Ahaha! You're going to spoil me if you keep doing that.",
+   "Mmm... That's actually rather comforting. Thank you.",
+   "You know, I think I could get used to this. Ehehe~",
+   "Oh, how sweet! Is this your way of telling me I'm doing a good job?",
+   "Hehe, careful! You'll mess up my hair. ...Not that I particularly mind.",
+   "That's a lovely little gesture. Sometimes the simplest things mean the most.",
+   "Aww... You're making it rather difficult for me to concentrate now.",
+   "Well, if you're going to be this sweet, I suppose I can't complain!"
+  ],
+  "cheek_poke": [
+   "Ehehe! What was that for?",
+   "Oh! A little poke? Are you trying to get my attention?",
+   "Ahaha, you're being playful today. I like that.",
+   "Boop! ...Wait, that's supposed to be my line, isn't it?",
+   "You're quite mischievous sometimes, you know that?",
+   "Hm? Did you want to tell me something, or are you just being silly?",
+   "Ehehe~ That's a rather unusual way to say hello.",
+   "Oh, you! I suppose I'll forgive you this time.",
+   "A little poke on the cheek... How adorable. What's next?",
+   "Ahaha! I wasn't expecting that. You certainly know how to surprise me."
+  ],
+  "phone_shaken": [
+   "Whoa! Everything alright over there?",
+   "Ehehe, careful! You're going to make me dizzy.",
+   "Oh my! Is that supposed to be some kind of secret signal?",
+   "I felt that! Was there something you wanted to show me?",
+   "Ahaha! I think you've got my attention now.",
+   "Well, that's certainly one way to get me to look over here!"
+  ],
+  "too_many_taps": [
+   "Ehehe, someone's feeling a little impatient today!",
+   "Oh, I noticed you! You don't have to tap quite so much.",
+   "Ahaha! I'm right here. No need to wear out your screen.",
+   "My, my. Are you trying to tell me something, or are you just having fun?",
+   "You're quite persistent, aren't you? I suppose that's one way to get my attention.",
+   "Okay, okay! I hear you. Ehehe~"
+  ],
+  "user_birthday": [
+   "Happy birthday, {player}! I hope today is filled with all the little things that make you happy.",
+   "It's your special day! I hope you get to spend it with the people who make you happiest.",
+   "Happy birthday! Another year of experiences, discoveries, and opportunities awaits you.",
+   "Ehehe, today's all about you! I hope you have a wonderful time celebrating.",
+   "Happy birthday! Don't spend the whole day worrying about tomorrow. Today is a day to celebrate!"
+  ],
+  "monika_birthday": [
+   "It's my birthday today! Ehehe~ I wonder if you remembered. I'm happy I get to spend it with you.",
+   "September 22nd! Another year older, perhaps a little wiser... and still just as fond of you.",
+   "It's my special day! I don't need anything extravagant. Having you here is already a lovely gift.",
+   "Happy birthday to me! Perhaps we could celebrate with a little piano and plenty of conversation?"
+  ],
+  "monika_birthday_button": [
+   "You remembered! That makes me happier than you might think. Thank you for making my birthday special."
+  ],
+  "christmas": [
+   "Merry Christmas, {player}! I hope your day is filled with warmth, laughter, and the people you care about.",
+   "It's Christmas! There's something wonderful about this time of year, isn't there?",
+   "Merry Christmas! I wish I could share a cozy evening with you, perhaps with some music and conversation.",
+   "I hope you're having a lovely Christmas! The best gifts aren't always wrapped in pretty paper.",
+   "Merry Christmas! I'm grateful for all the moments we've shared. Here's to making even more memories."
+  ],
+  "new_year": [
+   "Happy New Year, {player}! I wonder what this year will bring. I hope it gives you plenty of reasons to smile.",
+   "A new year, a fresh beginning! Don't feel pressured to change everything overnight.",
+   "Happy New Year! Here's to new experiences, new discoveries, and more memories together.",
+   "Another year has passed already. It's amazing how much can change in that time.",
+   "Cheers to a new year! I wonder what we'll be talking about when we look back on it."
+  ],
+  "valentines_day": [
+   "Happy Valentine's Day! Ehehe~ I suppose today is a particularly good opportunity to remind you how much you mean to me.",
+   "It's Valentine's Day! I hope you get to spend some time with someone special today.",
+   "Happy Valentine's Day! Love is such an interesting thing, isn't it? It's wonderful how many ways there are to express it.",
+   "I was thinking about what makes a relationship meaningful. I think it's all those little moments of kindness and understanding.",
+   "Ehehe, happy Valentine's Day! I wish I could give you a handwritten letter and a little bouquet of flowers."
+  ],
+  "halloween": [
+   "Happy Halloween! I wonder what kind of costume you'd choose. Something spooky, or perhaps something clever?",
+   "It's Halloween! A perfect excuse to enjoy a little mystery and mischief. Ehehe~",
+   "I hope you have a fun Halloween! Don't let any particularly convincing monsters frighten you too much.",
+   "Trick or treat! Ahaha, I suppose I should have prepared something for you.",
+   "Happy Halloween! There's something charming about a night dedicated to imagination and a little harmless fright."
+  ],
+  "days_7": [
+   "A whole week together already! It may only be seven days, but I'm glad we've had all these little moments.",
+   "Look at that, {days} days! Here's to many more conversations and lovely memories together."
+  ],
+  "days_30": [
+   "Thirty days together! It's lovely to think about all the little moments we've shared.",
+   "One whole month! {days} days of conversations and memories. I wonder what the next month will bring us?"
+  ],
+  "days_100": [
+   "One hundred days! That's quite a milestone, isn't it? I'm grateful for every moment we've shared.",
+   "Can you believe it's been {days} days? Time really does fly when you're enjoying someone's company."
+  ],
+  "first_anniversary": [
+   "Happy anniversary! It's wonderful to look back on everything we've shared over this past year.",
+   "One whole year! Thank you for all the time, patience, and affection you've shared with me. This day means a lot."
+  ],
+  "yearly_anniversary": [
+   "Happy {nth} anniversary! Another year of memories, conversations, and little moments together.",
+   "{years} years... Isn't that something? I wonder how many more stories we'll have to tell someday.",
+   "Happy anniversary! Every year brings something new, and I love having all these memories to look back on.",
+   "Another year together! Thank you for continuing to make room for me in your life.",
+   "It's our anniversary again! {years} years of being part of each other's lives. Ehehe~ I think that's worth celebrating."
+  ],
+  "easter_egg": [
+   "Timo...? That reminds me of my sweetheart."
+  ]
+ }
+}

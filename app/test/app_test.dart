@@ -1,0 +1,27 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:mymonika/app_state.dart';
+import 'package:mymonika/lines.dart';
+import 'package:mymonika/main.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+void main() {
+  testWidgets('first start shows the fan notice, then the home screen',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final s = await AppState.load();
+    final lines = await Lines.load(s);
+    await tester.pumpWidget(MyMonikaApp(state: s, lines: lines));
+    await tester.pump();
+    expect(find.text('Before we start'), findsOneWidget);
+    expect(find.textContaining('ddlc.moe'), findsOneWidget);
+
+    await tester.tap(find.text('I understand'));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('Talk'), findsOneWidget);
+
+    // Remove the app so its timers stop before the test ends.
+    await tester.pumpWidget(const SizedBox());
+  });
+}

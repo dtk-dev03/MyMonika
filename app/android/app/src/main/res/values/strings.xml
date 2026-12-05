@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Monika at her desk, with a message from her.</string>
+    <string name="widget_default_line">Hi! Open the app to say hello.</string>
+</resources>

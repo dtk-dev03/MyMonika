@@ -1,0 +1,75 @@
+// MyMonika - I'm going to take you somewhere
+// Copyright (C) 2026 Timo Deckler (dtk-dev03)
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version. See LICENSE in the project root.
+
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'app_state.dart';
+import 'l10n/app_localizations.dart';
+import 'lines.dart';
+import 'screens/home_screen.dart';
+import 'screens/notice_screen.dart';
+import 'services/notifications.dart';
+import 'theme.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final state = await AppState.load();
+  final lines = await Lines.load(state);
+  try {
+    await Notifications.init();
+    await Notifications.reschedule(state, lines);
+  } catch (_) {
+    // Notifications are optional; the app works without them.
+  }
+  runApp(MyMonikaApp(state: state, lines: lines));
+}
+
+class MyMonikaApp extends StatefulWidget {
+  const MyMonikaApp({super.key, required this.state, required this.lines});
+  final AppState state;
+  final Lines lines;
+
+  @override
+  State<MyMonikaApp> createState() => _MyMonikaAppState();
+}
+
+class _MyMonikaAppState extends State<MyMonikaApp> {
+  /// True only right after the notice was accepted for the first time.
+  bool _justAccepted = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: widget.state,
+      builder: (context, _) {
+        final s = widget.state;
+        return MaterialApp(
+          title: 'MyMonika',
+          debugShowCheckedModeBanner: false,
+          theme: buildTheme(),
+          locale: s.locale,
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          home: s.noticeAccepted
+              ? HomeScreen(
+                  state: s, lines: widget.lines, firstStart: _justAccepted)
+              : NoticeScreen(onAccept: () {
+                  _justAccepted = true;
+                  s.acceptNotice();
+                }),
+        );
+      },
+    );
+  }
+}
