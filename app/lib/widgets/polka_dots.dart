@@ -36,7 +36,7 @@ class _PolkaDotBackgroundState extends State<PolkaDotBackground>
         RepaintBoundary(
           child: AnimatedBuilder(
             animation: _c,
-            builder: (_, __) => CustomPaint(
+            builder: (_, _) => CustomPaint(
               painter: _DotsPainter(reduce ? 0 : _c.value),
             ),
           ),

@@ -6,7 +6,8 @@
 // the Free Software Foundation, either version 3 of the License, or
 // (at your option) any later version. See LICENSE in the project root.
 
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
 import 'package:material_ui/material_ui.dart';
 
 import 'app_state.dart';
@@ -59,7 +60,6 @@ class _MyMonikaAppState extends State<MyMonikaApp> {
             AppLocalizations.delegate,
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
           ],
           home: s.noticeAccepted
               ? HomeScreen(

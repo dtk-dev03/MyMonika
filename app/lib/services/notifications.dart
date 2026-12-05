@@ -41,7 +41,7 @@ class Notifications {
   /// Picks a time zone that matches the phone's current offset and name.
   static tz.Location _guessLocation() {
     final now = DateTime.now();
-    final offset = now.timeZoneOffset.inMilliseconds;
+    final offset = now.timeZoneOffset;
     tz.Location? sameOffset;
     for (final loc in tz.timeZoneDatabase.locations.values) {
       final zone = loc.currentTimeZone;
