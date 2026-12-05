@@ -16,6 +16,8 @@ void main() {
     expect(find.text('Before we start'), findsOneWidget);
     expect(find.textContaining('ddlc.moe'), findsOneWidget);
 
+    await tester.ensureVisible(find.text('I understand'));
+    await tester.pump();
     await tester.tap(find.text('I understand'));
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
