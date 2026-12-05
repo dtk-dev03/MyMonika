@@ -101,7 +101,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Future<void> _importFonts() async {
     final t = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
-    final picked = await FilePicker.platform.pickFiles(
+    final picked = await FilePicker.pickFiles(
       type: FileType.custom,
       allowedExtensions: const ['zip'],
     );
