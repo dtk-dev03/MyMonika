@@ -53,5 +53,17 @@
   "uiPhone": "スマホに合わせる",
   "uiLight": "ライト",
   "uiDark": "ダーク",
-  "uiDayNight": "夜はダーク"
+  "uiDayNight": "夜はダーク",
+  "gateTitle": "あと少し！",
+  "gateBody": "MyMonikaでモニカを表示するには、あなた自身のモニカパックが必要です。パックはあなたのPCで、あなた自身のMonika After Storyから作るので、ゲームのファイルが共有されることはありません。",
+  "gateStep1": "PCでMyMonika Exporterを起動します。",
+  "gateStep2": "monika-pack.zip をスマホにコピーします。",
+  "gateStep3": "ここで読み込みます。",
+  "gateImport": "パックを読み込む",
+  "gateSoon": "パックの読み込みは今後のアップデートで追加されます。",
+  "gateExporterLink": "エクスポーターの入手方法",
+  "testingFonts": "パックのゲームフォントを使う",
+  "testingFontsReset": "標準フォントを使う",
+  "fontsLoaded": "ゲームフォントを読み込みました！",
+  "fontsNotFound": "このパックにゲームフォントがありません。Exporter 0.1.5以降で新しいパックを作ってください。"
 }

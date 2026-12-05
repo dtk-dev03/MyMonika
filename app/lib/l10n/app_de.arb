@@ -53,5 +53,17 @@
   "uiPhone": "Wie das Handy",
   "uiLight": "Hell",
   "uiDark": "Dunkel",
-  "uiDayNight": "Nachts dunkel"
+  "uiDayNight": "Nachts dunkel",
+  "gateTitle": "Fast geschafft!",
+  "gateBody": "MyMonika braucht dein eigenes Monika-Paket, um Monika zu zeigen. Du erstellst es auf deinem PC aus deinem eigenen Monika-After-Story-Spiel, so werden keine Spieldateien weitergegeben.",
+  "gateStep1": "Starte den MyMonika Exporter auf deinem PC.",
+  "gateStep2": "Kopiere monika-pack.zip auf dein Handy.",
+  "gateStep3": "Importiere es hier.",
+  "gateImport": "Mein Paket importieren",
+  "gateSoon": "Das Importieren kommt mit einem späteren Update.",
+  "gateExporterLink": "So bekommst du den Exporter",
+  "testingFonts": "Spielschriften aus meinem Paket nutzen",
+  "testingFontsReset": "Standardschriften nutzen",
+  "fontsLoaded": "Spielschriften geladen!",
+  "fontsNotFound": "In diesem Paket sind keine Spielschriften. Erstelle ein neues Paket mit Exporter 0.1.5 oder neuer."
 }

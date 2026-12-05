@@ -53,5 +53,17 @@
   "uiPhone": "휴대폰 설정대로",
   "uiLight": "밝게",
   "uiDark": "어둡게",
-  "uiDayNight": "밤에는 어둡게"
+  "uiDayNight": "밤에는 어둡게",
+  "gateTitle": "거의 다 됐어요!",
+  "gateBody": "MyMonika가 모니카를 보여 주려면 내 모니카 팩이 필요해요. 팩은 내 PC에서 내 Monika After Story 게임으로 만들기 때문에 게임 파일이 공유되지 않아요.",
+  "gateStep1": "PC에서 MyMonika Exporter를 실행하세요.",
+  "gateStep2": "monika-pack.zip을 휴대폰에 복사하세요.",
+  "gateStep3": "여기에서 가져오세요.",
+  "gateImport": "내 팩 가져오기",
+  "gateSoon": "팩 가져오기는 다음 업데이트에서 추가돼요.",
+  "gateExporterLink": "내보내기 도구 받는 방법",
+  "testingFonts": "내 팩의 게임 글꼴 사용",
+  "testingFontsReset": "기본 글꼴 사용",
+  "fontsLoaded": "게임 글꼴을 불러왔어요!",
+  "fontsNotFound": "이 팩에 게임 글꼴이 없어요. Exporter 0.1.5 이상으로 새 팩을 만들어 주세요."
 }

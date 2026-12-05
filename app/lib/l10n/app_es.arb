@@ -53,5 +53,17 @@
   "uiPhone": "Como el teléfono",
   "uiLight": "Claro",
   "uiDark": "Oscuro",
-  "uiDayNight": "Oscuro de noche"
+  "uiDayNight": "Oscuro de noche",
+  "gateTitle": "¡Casi listo!",
+  "gateBody": "MyMonika necesita tu propio paquete de Monika para mostrarla. Lo creas en tu PC a partir de tu propio juego de Monika After Story, así que no se comparte ningún archivo del juego.",
+  "gateStep1": "Abre MyMonika Exporter en tu PC.",
+  "gateStep2": "Copia monika-pack.zip a tu teléfono.",
+  "gateStep3": "Impórtalo aquí.",
+  "gateImport": "Importar mi paquete",
+  "gateSoon": "La importación llegará en una próxima actualización.",
+  "gateExporterLink": "Cómo conseguir el exportador",
+  "testingFonts": "Usar las fuentes del juego de mi paquete",
+  "testingFontsReset": "Usar las fuentes estándar",
+  "fontsLoaded": "¡Fuentes del juego cargadas!",
+  "fontsNotFound": "Este paquete no tiene fuentes del juego. Crea uno nuevo con el exportador 0.1.5 o posterior."
 }

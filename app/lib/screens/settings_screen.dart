@@ -1,11 +1,14 @@
 // MyMonika - Copyright (C) 2026 Timo Deckler (dtk-dev03) - GPL-3.0
 
+import 'package:file_picker/file_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app_state.dart';
 import '../l10n/app_localizations.dart';
 import '../lines.dart';
+import '../build_info.dart';
+import '../services/game_fonts.dart';
 import '../services/notifications.dart';
 import '../theme.dart';
 import '../widgets/ddlc_button.dart';
@@ -93,6 +96,26 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Future<void> _apply() async {
     await Notifications.reschedule(s, widget.lines);
     if (mounted) setState(() {});
+  }
+
+  Future<void> _importFonts() async {
+    final t = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final picked = await FilePicker.platform.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: const ['zip'],
+    );
+    final path = picked?.files.single.path;
+    if (path == null) return;
+    var found = 0;
+    try {
+      found = await GameFonts.importFromPack(path);
+    } catch (_) {
+      found = 0;
+    }
+    messenger.showSnackBar(
+        SnackBar(content: Text(found > 0 ? t.fontsLoaded : t.fontsNotFound)));
+    if (found > 0) s.refresh();
   }
 
   Widget _notifRow(String label, bool on, TimeOfDay at, VoidCallback toggle,
@@ -245,7 +268,30 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 title: t.settingsSpritePack,
                 child: Padding(
                   padding: const EdgeInsets.all(16),
-                  child: Text(t.spritePackLater),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(t.spritePackLater),
+                      if (kTesting) ...[
+                        const SizedBox(height: 12),
+                        MmButton(
+                          label: t.testingFonts,
+                          icon: Icons.font_download_outlined,
+                          size: 18,
+                          onPressed: _importFonts,
+                        ),
+                        MmButton(
+                          label: t.testingFontsReset,
+                          icon: Icons.restart_alt,
+                          size: 18,
+                          onPressed: () async {
+                            await GameFonts.reset();
+                            s.refresh();
+                          },
+                        ),
+                      ],
+                    ],
+                  ),
                 ),
               ),
             ],

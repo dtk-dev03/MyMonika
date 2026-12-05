@@ -175,6 +175,13 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  // --- Monika pack ---------------------------------------------------------
+  /// True once the user's personal Monika pack has been imported.
+  bool get hasPack => _p.getBool('packImported') ?? false;
+
+  /// Rebuild the app, e.g. after new fonts were loaded.
+  void refresh() => notifyListeners();
+
   // --- small storage for the line picker ----------------------------------
   String? getRaw(String k) => _p.getString(k);
   Future<void> setRaw(String k, String v) => _p.setString(k, v);

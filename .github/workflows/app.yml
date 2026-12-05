@@ -27,14 +27,20 @@ jobs:
         run: flutter analyze --no-fatal-infos 2>&1 | tee ../step.log; exit ${PIPESTATUS[0]}
       - name: Tests
         run: flutter test 2>&1 | tee ../step.log; exit ${PIPESTATUS[0]}
-      - name: Build APK
-        run: flutter build apk --release 2>&1 | tee ../step.log; exit ${PIPESTATUS[0]}
+      - name: Build APK (normal)
+        run: flutter build apk --release --flavor public 2>&1 | tee ../step.log; exit ${PIPESTATUS[0]}
+      - name: Build APK (testing)
+        run: flutter build apk --release --flavor testing --dart-define=MM_TESTING=true 2>&1 | tee ../step.log; exit ${PIPESTATUS[0]}
       - name: Report failure
         if: failure()
         run: |
           msg=$(grep -v -e '^\[' -e 'Downloading' -e 'Unzipping' ../step.log | grep -v '^\s*$' | tail -n 80 | cut -c1-300 | sed -e 's/%/%25/g' | sed -e ':a;N;$!ba;s/\n/%0A/g')
           echo "::error title=Build failed::$msg"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: MyMonika-android-apk
-          path: app/build/app/outputs/flutter-apk/app-release.apk
+          path: app/build/app/outputs/flutter-apk/app-public-release.apk
+      - uses: actions/upload-artifact@v5
+        with:
+          name: MyMonika-TESTING-android-apk
+          path: app/build/app/outputs/flutter-apk/app-testing-release.apk

@@ -53,5 +53,17 @@
   "uiPhone": "跟随手机",
   "uiLight": "浅色",
   "uiDark": "深色",
-  "uiDayNight": "夜间深色"
+  "uiDayNight": "夜间深色",
+  "gateTitle": "马上就好！",
+  "gateBody": "MyMonika 需要你自己的莫妮卡资源包才能显示莫妮卡。资源包在你的电脑上用你自己的 Monika After Story 游戏制作，因此不会分享任何游戏文件。",
+  "gateStep1": "在电脑上运行 MyMonika Exporter。",
+  "gateStep2": "把 monika-pack.zip 复制到手机上。",
+  "gateStep3": "在这里导入。",
+  "gateImport": "导入我的资源包",
+  "gateSoon": "导入资源包将在之后的更新中加入。",
+  "gateExporterLink": "如何获取导出工具",
+  "testingFonts": "使用资源包里的游戏字体",
+  "testingFontsReset": "使用默认字体",
+  "fontsLoaded": "游戏字体已加载！",
+  "fontsNotFound": "这个资源包里没有游戏字体。请用 0.1.5 或更新版本的导出工具重新制作。"
 }

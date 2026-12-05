@@ -31,6 +31,21 @@ android {
         versionName = flutter.versionName
     }
 
+    // Two versions: the normal app, and "MyMonika Testing", which is
+    // unlocked for testing and installs next to the normal one.
+    flavorDimensions += "build"
+    productFlavors {
+        create("public") {
+            dimension = "build"
+            resValue("string", "app_name", "MyMonika")
+        }
+        create("testing") {
+            dimension = "build"
+            applicationIdSuffix = ".testing"
+            resValue("string", "app_name", "MyMonika Testing")
+        }
+    }
+
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.

@@ -53,5 +53,17 @@
   "uiPhone": "Like the phone",
   "uiLight": "Light",
   "uiDark": "Dark",
-  "uiDayNight": "Dark at night"
+  "uiDayNight": "Dark at night",
+  "gateTitle": "Almost there!",
+  "gateBody": "MyMonika needs your own Monika pack to show Monika. You make it on your PC from your own Monika After Story game, so no game files are shared.",
+  "gateStep1": "Run the MyMonika Exporter on your PC.",
+  "gateStep2": "Copy monika-pack.zip to your phone.",
+  "gateStep3": "Import it here.",
+  "gateImport": "Import my pack",
+  "gateSoon": "Importing packs comes in a future update.",
+  "gateExporterLink": "How to get the exporter",
+  "testingFonts": "Use the game fonts from my pack",
+  "testingFontsReset": "Use the standard fonts",
+  "fontsLoaded": "Game fonts loaded!",
+  "fontsNotFound": "No game fonts found in this pack. Make a new pack with Exporter 0.1.5 or newer."
 }

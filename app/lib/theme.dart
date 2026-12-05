@@ -4,13 +4,13 @@
 
 import 'package:material_ui/material_ui.dart';
 
-/// Font families. The app ships free lookalikes (Fredoka, Nunito, Gaegu);
-/// once a personal Monika pack is imported, the game's own fonts from the
-/// user's install can take their place.
+/// Font families, set by GameFonts at start-up. null = the phone's font.
+/// The game's own fonts come from the user's Monika pack; the testing
+/// build falls back to free lookalikes (Fredoka, Nunito, Gaegu).
 class MmFonts {
-  static String title = 'MmTitle'; // like the game's menus and name tags
-  static String text = 'MmText'; // like the game's dialogue
-  static String hand = 'MmHand'; // like the game's settings options
+  static String? title; // like the game's menus and name tags
+  static String? text; // like the game's dialogue
+  static String? hand; // like the game's settings options
 }
 
 /// Colours for light and dark mode, inspired by the game's menus.
@@ -142,7 +142,7 @@ class OutlinedLabel extends StatelessWidget {
     final base = TextStyle(
         fontSize: size,
         fontFamily: family ?? MmFonts.title,
-        fontWeight: FontWeight.w600,
+        fontWeight: (family ?? MmFonts.title) == null ? FontWeight.w900 : FontWeight.w600,
         height: 1.2);
     return Stack(
       children: [

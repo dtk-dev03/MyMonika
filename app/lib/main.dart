@@ -13,10 +13,13 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
 
 import 'app_state.dart';
+import 'build_info.dart';
 import 'l10n/app_localizations.dart';
 import 'lines.dart';
 import 'screens/home_screen.dart';
 import 'screens/notice_screen.dart';
+import 'screens/pack_needed_screen.dart';
+import 'services/game_fonts.dart';
 import 'services/notifications.dart';
 import 'theme.dart';
 
@@ -28,6 +31,7 @@ Future<void> main() async {
           ['$f font'], await rootBundle.loadString('assets/fonts/OFL-$f.txt'));
     });
   }
+  await GameFonts.init();
   final state = await AppState.load();
   final lines = await Lines.load(state);
   try {
@@ -77,7 +81,6 @@ class _MyMonikaAppState extends State<MyMonikaApp> with WidgetsBindingObserver {
       builder: (context, _) {
         final s = widget.state;
         return MaterialApp(
-          title: 'MyMonika',
           debugShowCheckedModeBanner: false,
           theme: buildTheme(Brightness.light),
           darkTheme: buildTheme(Brightness.dark),
@@ -89,13 +92,24 @@ class _MyMonikaAppState extends State<MyMonikaApp> with WidgetsBindingObserver {
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
           ],
-          home: s.noticeAccepted
-              ? HomeScreen(
-                  state: s, lines: widget.lines, firstStart: _justAccepted)
-              : NoticeScreen(onAccept: () {
+          title: kTesting ? 'MyMonika Testing' : 'MyMonika',
+          builder: (context, child) => kTesting
+              ? Banner(
+                  message: 'TESTING',
+                  location: BannerLocation.topEnd,
+                  color: const Color(0xFFBB5599),
+                  child: child!,
+                )
+              : child!,
+          home: !s.noticeAccepted
+              ? NoticeScreen(onAccept: () {
                   _justAccepted = true;
                   s.acceptNotice();
-                }),
+                })
+              : (!kTesting && !s.hasPack)
+                  ? const PackNeededScreen()
+                  : HomeScreen(
+                      state: s, lines: widget.lines, firstStart: _justAccepted),
         );
       },
     );
