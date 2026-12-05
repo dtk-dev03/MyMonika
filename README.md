@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.png" alt="MyMonika logo" width="200"></p>
+
 # MyMonika – I'm going to take you somewhere
 
 > **Unofficial fan project.** MyMonika is a free DDLC fan project. It is not affiliated with or endorsed by Team Salvato.
@@ -50,5 +52,6 @@ Translations were made by us, not by native speakers. If something sounds strang
 - **Monika After Story** by the MAS team and contributors: [monikaafterstory.com](https://www.monikaafterstory.com)
 - Sprite pack creators: listed in the app, detected from your own install
 - Made by **Timo Deckler** ([@dtk-dev03](https://github.com/dtk-dev03))
+- Logo drawn by Timo Deckler
 
 <sub>Code written with the help of Claude, an AI coding assistant.</sub>
