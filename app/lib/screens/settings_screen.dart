@@ -105,7 +105,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       type: FileType.custom,
       allowedExtensions: const ['zip'],
     );
-    final path = picked?.files.single.path;
+    final path = picked.isEmpty ? null : picked.single.path;
     if (path == null) return;
     var found = 0;
     try {
