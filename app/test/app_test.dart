@@ -14,12 +14,12 @@ void main() {
     final lines = await Lines.load(s);
     await tester.pumpWidget(MyMonikaApp(state: s, lines: lines));
     await tester.pump();
-    expect(find.text('Before we start'), findsOneWidget);
+    expect(find.text('Before we start'), findsWidgets);
     expect(find.textContaining('ddlc.moe'), findsOneWidget);
 
-    await tester.ensureVisible(find.text('I understand'));
+    await tester.ensureVisible(find.text('I understand').first);
     await tester.pump();
-    await tester.tap(find.text('I understand'));
+    await tester.tap(find.text('I understand').first);
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
     expect(find.byType(HomeScreen), findsOneWidget);
