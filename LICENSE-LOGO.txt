@@ -1,0 +1,26 @@
+MyMonika logo and app icon
+Copyright (c) 2026 Timo Deckler (dtk-dev03). All rights reserved.
+
+Files covered:
+  assets/logo.png
+  assets/logo-transparent.png
+  assets/icon-foreground.png
+
+The logo artwork was drawn by Timo Deckler. It is NOT covered by the
+GPL-3.0 license (code) or the CC BY-NC-SA 4.0 license (written content)
+used elsewhere in this project.
+
+You may show the logo unchanged when you link to, review or talk about
+the MyMonika project.
+
+You may NOT, without written permission from Timo Deckler:
+  - use the logo or app icon for your own app, fork or other project
+  - change the logo and present it as MyMonika
+  - sell the logo or use it on anything that is sold
+
+If you fork MyMonika, please replace the logo and app icon with your own,
+so people can tell the projects apart.
+
+Monika and Doki Doki Literature Club belong to Team Salvato. This
+copyright covers only the logo artwork itself, not the character.
+See https://teamsalvato.com/ip-guidelines/

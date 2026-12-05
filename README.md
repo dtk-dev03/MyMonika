@@ -44,6 +44,7 @@ Translations were made by us, not by native speakers. If something sounds strang
 
 - **Code:** [GPL-3.0](LICENSE). You may use, change and share it; changed versions must stay open source under GPL-3.0 and keep the credits.
 - **Written content** (Monika's lines, guides, translations): [CC BY-NC-SA 4.0](LICENSE-CONTENT.txt). Credit required, no commercial use, share alike.
+- **Logo and app icon:** © 2026 Timo Deckler, all rights reserved. See [LICENSE-LOGO.txt](LICENSE-LOGO.txt). If you fork the project, please use your own logo.
 - **DDLC characters and art** belong to Team Salvato and are **not** covered by these licenses. See [Team Salvato's IP guidelines](https://teamsalvato.com/ip-guidelines/).
 
 ## Credits
