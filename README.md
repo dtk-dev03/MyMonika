@@ -13,9 +13,9 @@ MyMonika brings Monika from [Monika After Story](https://github.com/Monika-After
 
 | Step | What | Status |
 | --- | --- | --- |
-| 1 | PC exporter + test GIF | in progress |
-| 2 | Android app | planned |
-| 3 | Android widgets | planned |
+| 1 | PC exporter + test GIF | exporter done, GIF waits for permission |
+| 2 | Android app | frame done (theme, settings, lines, notifications, 7 languages); Monika waits for permission |
+| 3 | Android widgets | frame done, Monika waits for permission |
 | 4 | Expression builder + presets | planned |
 | 5 | iPhone version | planned |
 | 6 | First public release | planned |
@@ -29,6 +29,11 @@ This repository contains **no DDLC or MAS art**. Fan works may not bundle offici
 3. Open it in the MyMonika app.
 
 Sprite packs you have installed in MAS (outfits, hairstyles, accessories) are included in your own pack, and their creators are credited in the app.
+
+## Repository layout
+
+- `exporter/` – the Windows PC exporter
+- `app/` – the phone app (Flutter). Builds run on GitHub Actions; Monika's spot shows the logo until her sprites can be used.
 
 ## Permission from the MAS team
 
