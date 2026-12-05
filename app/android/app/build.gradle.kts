@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "io.github.dtkdev03.mymonika"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
