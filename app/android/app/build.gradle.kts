@@ -33,6 +33,9 @@ android {
 
     // Two versions: the normal app, and "MyMonika Testing", which is
     // unlocked for testing and installs next to the normal one.
+    buildFeatures {
+        resValues = true
+    }
     flavorDimensions += "build"
     productFlavors {
         create("public") {
