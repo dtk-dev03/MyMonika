@@ -105,7 +105,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
     // FileType.any, because some phones hide .ttf/.zip with a filter.
     final picked = await FilePicker.pickFiles(
       type: FileType.any,
-      allowMultiple: true,
     );
     final paths = [
       for (final f in picked)
