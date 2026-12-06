@@ -43,11 +43,8 @@
   "creditsGame": "ドキドキ文芸部! 制作：Team Salvato",
   "creditsMas": "Monika After Story 制作：MASチームと貢献者の皆さん",
   "creditsMadeBy": "制作：Timo Deckler",
-  "creditsLogo": "ロゴ：Timo Deckler",
-  "creditsLines": "モニカのセリフ：Timo Deckler",
   "creditsSpritePacks": "モニカパックを読み込むと、スプライトパックの作者がここに表示されます。",
   "licenses": "ライセンス",
-  "aiNote": "コードはAIコーディングアシスタントのClaudeの助けを借りて書かれました。",
   "linesEnglishOnly": "モニカのセリフは今のところ英語のみです。",
   "settingsAppearance": "見た目",
   "uiPhone": "スマホに合わせる",
@@ -66,5 +63,6 @@
   "testingFontsReset": "標準フォントを使う",
   "fontsLoaded": "ゲームフォントを読み込みました！",
   "fontsNotFound": "このパックにゲームフォントがありません。Exporter 0.1.5以降で新しいパックを作ってください。",
-  "fontsHowTo": "monika-pack.zip か、パックの assets/fonts フォルダにある3つのフォントファイルを選んでください。"
+  "fontsHowTo": "monika-pack.zip か、パックの assets/fonts フォルダにある3つのフォントファイルを選んでください。",
+  "creditsMadeBySub": "アプリ、ロゴ、モニカのセリフ"
 }

@@ -43,11 +43,8 @@
   "creditsGame": "Doki Doki Literature Club by Team Salvato",
   "creditsMas": "Monika After Story by the MAS team and contributors",
   "creditsMadeBy": "Made by Timo Deckler",
-  "creditsLogo": "Logo drawn by Timo Deckler",
-  "creditsLines": "Monika's lines written by Timo Deckler",
   "creditsSpritePacks": "Sprite pack creators are listed here once you import your Monika pack.",
   "licenses": "Licenses",
-  "aiNote": "Code written with the help of Claude, an AI coding assistant.",
   "linesEnglishOnly": "Monika's lines are in English for now.",
   "settingsAppearance": "Look",
   "uiPhone": "Like the phone",
@@ -66,5 +63,6 @@
   "testingFontsReset": "Use the standard fonts",
   "fontsLoaded": "Game fonts loaded!",
   "fontsNotFound": "No game fonts found in this pack. Make a new pack with Exporter 0.1.5 or newer.",
-  "fontsHowTo": "Pick monika-pack.zip, or the three font files from the pack's assets/fonts folder."
+  "fontsHowTo": "Pick monika-pack.zip, or the three font files from the pack's assets/fonts folder.",
+  "creditsMadeBySub": "App, logo and Monika's lines"
 }

@@ -43,11 +43,8 @@
   "creditsGame": "두근두근 문예부! 제작: Team Salvato",
   "creditsMas": "Monika After Story 제작: MAS 팀과 기여자들",
   "creditsMadeBy": "제작: Timo Deckler",
-  "creditsLogo": "로고: Timo Deckler",
-  "creditsLines": "모니카의 대사: Timo Deckler",
   "creditsSpritePacks": "모니카 팩을 가져오면 스프라이트 팩 제작자가 여기에 표시됩니다.",
   "licenses": "라이선스",
-  "aiNote": "코드는 AI 코딩 도우미 Claude의 도움으로 작성되었습니다.",
   "linesEnglishOnly": "모니카의 대사는 지금은 영어로만 제공됩니다.",
   "settingsAppearance": "화면",
   "uiPhone": "휴대폰 설정대로",
@@ -66,5 +63,6 @@
   "testingFontsReset": "기본 글꼴 사용",
   "fontsLoaded": "게임 글꼴을 불러왔어요!",
   "fontsNotFound": "이 팩에 게임 글꼴이 없어요. Exporter 0.1.5 이상으로 새 팩을 만들어 주세요.",
-  "fontsHowTo": "monika-pack.zip 또는 팩의 assets/fonts 폴더에 있는 글꼴 파일 세 개를 선택하세요."
+  "fontsHowTo": "monika-pack.zip 또는 팩의 assets/fonts 폴더에 있는 글꼴 파일 세 개를 선택하세요.",
+  "creditsMadeBySub": "앱, 로고, 모니카의 대사"
 }

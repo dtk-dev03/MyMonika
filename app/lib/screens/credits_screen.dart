@@ -30,16 +30,20 @@ class CreditsScreen extends StatelessWidget {
             padding: const EdgeInsets.all(16),
             children: [
               MmCard(
-                child: Column(children: [
-                  _link(context, t.creditsGame, 'https://ddlc.moe'),
-                  _link(context, t.creditsMas, 'https://www.monikaafterstory.com'),
-                ]),
+                child: ListTile(
+                  title: Text(t.creditsMadeBy,
+                      style: const TextStyle(fontWeight: FontWeight.w700)),
+                  subtitle: Text(t.creditsMadeBySub),
+                  trailing: Icon(Icons.open_in_new,
+                      color: MmPalette.of(context).accent, size: 20),
+                  onTap: () => launchUrl(Uri.parse('https://github.com/dtk-dev03'),
+                      mode: LaunchMode.externalApplication),
+                ),
               ),
               MmCard(
                 child: Column(children: [
-                  _link(context, t.creditsMadeBy, 'https://github.com/dtk-dev03'),
-                  ListTile(title: Text(t.creditsLines)),
-                  ListTile(title: Text(t.creditsLogo)),
+                  _link(context, t.creditsGame, 'https://ddlc.moe'),
+                  _link(context, t.creditsMas, 'https://www.monikaafterstory.com'),
                 ]),
               ),
               MmCard(
@@ -61,10 +65,6 @@ class CreditsScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: 24),
-              Text(t.aiNote,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 11, color: MmPalette.of(context).muted)),
             ],
           ),
         ),

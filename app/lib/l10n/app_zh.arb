@@ -43,11 +43,8 @@
   "creditsGame": "《心跳文学部》由 Team Salvato 制作",
   "creditsMas": "Monika After Story 由 MAS 团队及贡献者制作",
   "creditsMadeBy": "由 Timo Deckler 制作",
-  "creditsLogo": "标志由 Timo Deckler 绘制",
-  "creditsLines": "莫妮卡的台词由 Timo Deckler 撰写",
   "creditsSpritePacks": "导入莫妮卡资源包后，立绘包作者会显示在这里。",
   "licenses": "许可证",
-  "aiNote": "代码在 AI 编程助手 Claude 的帮助下编写。",
   "linesEnglishOnly": "莫妮卡的台词目前只有英文。",
   "settingsAppearance": "外观",
   "uiPhone": "跟随手机",
@@ -66,5 +63,6 @@
   "testingFontsReset": "使用默认字体",
   "fontsLoaded": "游戏字体已加载！",
   "fontsNotFound": "这个资源包里没有游戏字体。请用 0.1.5 或更新版本的导出工具重新制作。",
-  "fontsHowTo": "选择 monika-pack.zip，或资源包 assets/fonts 文件夹里的三个字体文件。"
+  "fontsHowTo": "选择 monika-pack.zip，或资源包 assets/fonts 文件夹里的三个字体文件。",
+  "creditsMadeBySub": "应用、标志和莫妮卡的台词"
 }

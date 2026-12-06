@@ -43,11 +43,8 @@
   "creditsGame": "Doki Doki Literature Club, par Team Salvato",
   "creditsMas": "Monika After Story, par l'équipe MAS et ses contributeurs",
   "creditsMadeBy": "Créé par Timo Deckler",
-  "creditsLogo": "Logo dessiné par Timo Deckler",
-  "creditsLines": "Répliques de Monika écrites par Timo Deckler",
   "creditsSpritePacks": "Les créateurs des packs de sprites s'afficheront ici une fois ton pack Monika importé.",
   "licenses": "Licences",
-  "aiNote": "Code écrit avec l'aide de Claude, un assistant de programmation IA.",
   "linesEnglishOnly": "Pour l'instant, les répliques de Monika sont en anglais.",
   "settingsAppearance": "Apparence",
   "uiPhone": "Comme le téléphone",
@@ -66,5 +63,6 @@
   "testingFontsReset": "Utiliser les polices standard",
   "fontsLoaded": "Polices du jeu chargées !",
   "fontsNotFound": "Aucune police du jeu dans ce pack. Crée un nouveau pack avec l'exportateur 0.1.5 ou plus récent.",
-  "fontsHowTo": "Choisis monika-pack.zip ou les trois fichiers de police du dossier assets/fonts du pack."
+  "fontsHowTo": "Choisis monika-pack.zip ou les trois fichiers de police du dossier assets/fonts du pack.",
+  "creditsMadeBySub": "Appli, logo et répliques de Monika"
 }
