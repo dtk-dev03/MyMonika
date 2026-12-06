@@ -45,6 +45,9 @@ dependencies:
   file_picker: any
   path_provider: any
   package_info_plus: any
+  android_intent_plus: any
+  quick_actions: any
+  battery_plus: any
   flutter_localizations:
     sdk: flutter
 

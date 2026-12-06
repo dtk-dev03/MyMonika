@@ -107,5 +107,49 @@
         "type": "int"
       }
     }
+  },
+  "talkChat": "Chat",
+  "kiss": "Kiss",
+  "askAlarm": "Set an alarm",
+  "askEvent": "Add to calendar",
+  "askReminder": "Remind me",
+  "askWhat": "What is it?",
+  "askNotAvailable": "That doesn't work on this device.",
+  "skipTour": "Skip tour",
+  "whatSheTalksAbout": "What she talks about",
+  "romanticLines": "Romantic lines",
+  "sensitiveMode": "Sensitive mode (hides heavier topics)",
+  "widgetTitle": "Widget",
+  "widgetRoom": "Her room",
+  "widgetJustMonika": "Just Monika",
+  "widgetTextTitle": "Her line on the widget",
+  "widgetTextOff": "Off",
+  "widgetTextAlways": "Always",
+  "widgetHowTo": "Add her to your home screen: long-press an empty spot, tap Widgets and pick MyMonika. Bigger widgets show more of her room.",
+  "batterySaver": "Battery saver (calmer when the battery is low)",
+  "showTourAgain": "Show the tour again",
+  "backupSave": "Save a backup",
+  "backupSaved": "Backup saved",
+  "backupRestore": "Restore a backup",
+  "backupRestored": "Backup restored",
+  "backupWrongFile": "That isn't a MyMonika backup.",
+  "somethingWrong": "Something went wrong. Try again.",
+  "deleteAll": "Delete all my data",
+  "deleteAllWarning": "This deletes your settings, history, outfits and fonts. The app starts fresh. This can't be undone.",
+  "widgetTextWhile": "For {seconds} seconds",
+  "seconds": "{n} seconds",
+  "@widgetTextWhile": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "@seconds": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
   }
 }

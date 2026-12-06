@@ -65,9 +65,9 @@ void main() {
     final s = await fresh();
     final c = Conversation(s, await Lines.load(s));
     c.say(['one', 'two']);
-    expect(c.current, 'one');
+    expect(c.current!.text, 'one');
     c.next();
-    expect(c.current, 'two');
+    expect(c.current!.text, 'two');
     c.next();
     expect(c.talking, isFalse);
     c.dispose();

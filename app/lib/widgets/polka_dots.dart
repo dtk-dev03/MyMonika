@@ -9,6 +9,9 @@ class PolkaDotBackground extends StatefulWidget {
   const PolkaDotBackground({super.key, required this.child});
   final Widget child;
 
+  /// Set by the app when the battery saver wants fewer animations.
+  static bool calm = false;
+
   @override
   State<PolkaDotBackground> createState() => _PolkaDotBackgroundState();
 }
@@ -29,7 +32,8 @@ class _PolkaDotBackgroundState extends State<PolkaDotBackground>
   @override
   Widget build(BuildContext context) {
     final p = MmPalette.of(context);
-    final still = MediaQuery.of(context).disableAnimations;
+    final still = MediaQuery.of(context).disableAnimations ||
+        PolkaDotBackground.calm;
     return Stack(
       fit: StackFit.expand,
       children: [

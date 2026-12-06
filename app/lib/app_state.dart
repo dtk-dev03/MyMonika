@@ -21,6 +21,12 @@ enum Chatter { never, rarely, sometimes, often }
 /// How fast her text types out.
 enum TextSpeed { slow, normal, fast, instant }
 
+/// How the home-screen widget looks.
+enum WidgetStyle { room, justMonika }
+
+/// When the widget shows her latest line.
+enum WidgetText { off, forAWhile, always }
+
 /// One line Monika said, for the History page.
 class SaidLine {
   SaidLine(this.text, this.at, {this.favourite = false});
@@ -266,6 +272,100 @@ class AppState extends ChangeNotifier {
 
   Future<void> _setInt(String k, int v) async {
     await _p.setInt(k, v);
+    notifyListeners();
+  }
+
+  // --- what she talks about ---------------------------------------------------
+  bool get romanticLines => _p.getBool('romanticLines') ?? true;
+  Future<void> setRomanticLines(bool v) async {
+    await _p.setBool('romanticLines', v);
+    notifyListeners();
+  }
+
+  /// Hides heavier topics, like MAS's sensitive mode.
+  bool get sensitiveMode => _p.getBool('sensitiveMode') ?? false;
+  Future<void> setSensitiveMode(bool v) async {
+    await _p.setBool('sensitiveMode', v);
+    notifyListeners();
+  }
+
+  bool get tourDone => _p.getBool('tourDone') ?? false;
+  Future<void> setTourDone() => _p.setBool('tourDone', true);
+
+  /// "Show the tour again": the next greeting starts the tour.
+  Future<void> resetTour() async {
+    await _p.setBool('tourDone', false);
+    notifyListeners();
+  }
+
+  // --- widget ---------------------------------------------------------------------
+  WidgetStyle get widgetStyle =>
+      WidgetStyle.values[(_p.getInt('widgetStyle') ?? 0).clamp(0, 1)];
+  Future<void> setWidgetStyle(WidgetStyle v) => _setInt('widgetStyle', v.index);
+
+  WidgetText get widgetText =>
+      WidgetText.values[(_p.getInt('widgetText') ?? 0).clamp(0, 2)];
+  Future<void> setWidgetText(WidgetText v) => _setInt('widgetText', v.index);
+
+  /// How long the widget shows a line when set to "for a while".
+  int get widgetSeconds => _p.getInt('widgetSeconds') ?? 30;
+  Future<void> setWidgetSeconds(int v) => _setInt('widgetSeconds', v);
+
+  // --- battery saver ----------------------------------------------------------------
+  /// Fewer animations when the battery is low (on by default).
+  bool get batterySaver => _p.getBool('batterySaver') ?? true;
+  Future<void> setBatterySaver(bool v) async {
+    await _p.setBool('batterySaver', v);
+    notifyListeners();
+  }
+
+  /// Set by the app while the phone's battery is low.
+  bool lowBattery = false;
+  bool get calmAnimations => batterySaver && lowBattery;
+
+  // --- backup, restore, delete -------------------------------------------------------
+  /// All settings as text, for a backup file. History is included.
+  String exportBackup() {
+    final m = <String, Object?>{};
+    for (final k in _p.getKeys()) {
+      if (k.startsWith('bag_')) continue; // shuffle state, not needed
+      m[k] = _p.get(k);
+    }
+    return const JsonEncoder.withIndent(' ')
+        .convert({'app': 'MyMonika', 'backup': 1, 'settings': m});
+  }
+
+  /// Restore a backup made by [exportBackup]. Returns false if the file
+  /// isn't a MyMonika backup.
+  Future<bool> importBackup(String text) async {
+    try {
+      final j = jsonDecode(text) as Map;
+      if (j['app'] != 'MyMonika') return false;
+      final m = Map<String, dynamic>.from(j['settings'] as Map);
+      for (final e in m.entries) {
+        final v = e.value;
+        if (v is bool) {
+          await _p.setBool(e.key, v);
+        } else if (v is int) {
+          await _p.setInt(e.key, v);
+        } else if (v is double) {
+          await _p.setDouble(e.key, v);
+        } else if (v is String) {
+          await _p.setString(e.key, v);
+        } else if (v is List) {
+          await _p.setStringList(e.key, v.map((x) => '$x').toList());
+        }
+      }
+      notifyListeners();
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Forget everything; the app starts fresh with the first-run notice.
+  Future<void> deleteAll() async {
+    await _p.clear();
     notifyListeners();
   }
 

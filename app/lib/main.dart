@@ -8,6 +8,8 @@
 
 import 'package:flutter_localizations/flutter_localizations.dart'
     show GlobalWidgetsLocalizations;
+import 'dart:async';
+
 import 'package:flutter/foundation.dart' show LicenseRegistry, LicenseEntryWithLineBreaks;
 import 'package:flutter/services.dart'
     show rootBundle, SystemChrome, DeviceOrientation;
@@ -23,6 +25,8 @@ import 'screens/pack_needed_screen.dart';
 import 'services/game_fonts.dart';
 import 'services/notifications.dart';
 import 'theme.dart';
+import 'widgets/polka_dots.dart';
+import 'package:battery_plus/battery_plus.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -34,7 +38,7 @@ Future<void> main() async {
   }
   await GameFonts.init();
   final state = await AppState.load();
-  final lines = await Lines.load(state);
+  final lines = await Lines.load(state, lang: linesLanguage(state));
   try {
     await Notifications.init();
     await Notifications.reschedule(state, lines);
@@ -42,6 +46,14 @@ Future<void> main() async {
     // Notifications are optional; the app works without them.
   }
   runApp(MyMonikaApp(state: state, lines: lines));
+}
+
+/// The language for Monika's lines: the chosen one, else the phone's,
+/// else English.
+String linesLanguage(AppState s) {
+  final code = s.locale?.languageCode ??
+      WidgetsBinding.instance.platformDispatcher.locale.languageCode;
+  return AppState.languages.contains(code) ? code : 'en';
 }
 
 class MyMonikaApp extends StatefulWidget {
@@ -54,22 +66,56 @@ class MyMonikaApp extends StatefulWidget {
 }
 
 class _MyMonikaAppState extends State<MyMonikaApp> with WidgetsBindingObserver {
+  late Lines _lines = widget.lines;
+  late String _linesLang = linesLanguage(widget.state);
+  Timer? _batteryTimer;
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    widget.state.addListener(_maybeReloadLines);
+    _checkBattery();
+    _batteryTimer =
+        Timer.periodic(const Duration(minutes: 5), (_) => _checkBattery());
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    widget.state.removeListener(_maybeReloadLines);
+    _batteryTimer?.cancel();
     super.dispose();
+  }
+
+  /// The user picked another language: load Monika's lines in it.
+  Future<void> _maybeReloadLines() async {
+    final lang = linesLanguage(widget.state);
+    if (lang == _linesLang) return;
+    _linesLang = lang;
+    final l = await Lines.load(widget.state, lang: lang);
+    if (mounted) setState(() => _lines = l);
+  }
+
+  /// Battery saver: calmer animations while the battery is low.
+  Future<void> _checkBattery() async {
+    try {
+      final b = Battery();
+      final low = await b.batteryLevel < 20 || await b.isInBatterySaveMode;
+      widget.state.lowBattery = low;
+      PolkaDotBackground.calm = widget.state.calmAnimations;
+    } catch (_) {
+      // Battery info not available (e.g. some browsers).
+    }
   }
 
   // Re-check day or night when the app comes back to the front.
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) setState(() {});
+    if (state == AppLifecycleState.resumed) {
+      _checkBattery();
+      setState(() {});
+    }
   }
 
   /// True only right after the notice was accepted for the first time.
@@ -119,7 +165,7 @@ class _MyMonikaAppState extends State<MyMonikaApp> with WidgetsBindingObserver {
               : (!kTesting && !s.hasPack)
                   ? const PackNeededScreen()
                   : HomeScreen(
-                      state: s, lines: widget.lines, firstStart: _justAccepted),
+                      state: s, lines: _lines, firstStart: _justAccepted),
         );
       },
     );

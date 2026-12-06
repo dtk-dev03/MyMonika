@@ -2,6 +2,8 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Ask Monika: open the Clock app with a new alarm filled in -->
+    <uses-permission android:name="com.android.alarm.permission.SET_ALARM"/>
     <application
         android:label="@string/app_name"
         android:name="${applicationName}"
@@ -35,6 +37,8 @@
             android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="io.github.dtkdev03.mymonika.WIDGET_TAP"/>
+                <action android:name="io.github.dtkdev03.mymonika.WIDGET_REFRESH"/>
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
@@ -69,6 +73,13 @@
         <intent>
             <action android:name="android.intent.action.VIEW"/>
             <data android:scheme="https"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SET_ALARM"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.INSERT"/>
+            <data android:mimeType="vnd.android.cursor.dir/event"/>
         </intent>
         <intent>
             <action android:name="android.intent.action.PROCESS_TEXT"/>

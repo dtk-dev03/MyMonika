@@ -18,7 +18,13 @@ class MonikaTextbox extends StatefulWidget {
     this.onNext,
     this.msPerLetter = 28,
     this.menu,
+    this.choices = const [],
+    this.onChoice,
   });
+
+  /// Answer buttons, shown when the question has finished typing.
+  final List<String> choices;
+  final ValueChanged<int>? onChoice;
 
   final String text;
   final String speaker;
@@ -98,7 +104,7 @@ class _MonikaTextboxState extends State<MonikaTextbox>
     final style = TextStyle(
         fontFamily: MmFonts.text, fontSize: 17, height: 1.35, letterSpacing: 0.2);
     return Semantics(
-      label: '${widget.speaker}: ${widget.text}',
+      label: '${widget.speaker}: ${widget.text.replaceAll('*', '')}',
       button: true,
       child: GestureDetector(
         onTap: _tap,
@@ -138,6 +144,34 @@ class _MonikaTextboxState extends State<MonikaTextbox>
                           _Dialogue(visible, style, p),
                         ]),
                       ),
+                      if (_done && widget.choices.isNotEmpty) ...[
+                        const SizedBox(height: 10),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          alignment: WrapAlignment.center,
+                          children: [
+                            for (var i = 0; i < widget.choices.length; i++)
+                              Material(
+                                color: Colors.white,
+                                shape: StadiumBorder(
+                                    side: BorderSide(color: p.accent, width: 2)),
+                                child: InkWell(
+                                  customBorder: const StadiumBorder(),
+                                  onTap: () => widget.onChoice?.call(i),
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 14, vertical: 6),
+                                    child: Text(widget.choices[i],
+                                        style: TextStyle(
+                                            color: p.accent,
+                                            fontWeight: FontWeight.w800)),
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ],
                       if (widget.menu != null) ...[
                         const SizedBox(height: 10),
                         widget.menu!,
@@ -164,7 +198,7 @@ class _MonikaTextboxState extends State<MonikaTextbox>
                 ),
               ),
             ),
-            if (_done)
+            if (_done && widget.choices.isEmpty)
               Positioned(
                 right: 14,
                 bottom: widget.menu == null ? 8 : 34,
@@ -190,17 +224,30 @@ class _Dialogue extends StatelessWidget {
   final TextStyle style;
   final MmPalette p;
 
+  /// *Words like this* are shown in italics (book and poem titles).
+  static List<TextSpan> _spans(String text, TextStyle base) {
+    final parts = text.split('*');
+    return [
+      for (var i = 0; i < parts.length; i++)
+        if (parts[i].isNotEmpty)
+          TextSpan(
+              text: parts[i],
+              style: i.isOdd ? base.copyWith(fontStyle: FontStyle.italic) : base),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
+    final outline = style.copyWith(
+        foreground: Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 3.5
+          ..strokeJoin = StrokeJoin.round
+          ..color = p.dialogueOutline);
+    final fill = style.copyWith(color: Colors.white);
     return Stack(children: [
-      Text(text,
-          style: style.copyWith(
-              foreground: Paint()
-                ..style = PaintingStyle.stroke
-                ..strokeWidth = 3.5
-                ..strokeJoin = StrokeJoin.round
-                ..color = p.dialogueOutline)),
-      Text(text, style: style.copyWith(color: Colors.white)),
+      Text.rich(TextSpan(children: _spans(text, outline))),
+      Text.rich(TextSpan(children: _spans(text, fill))),
     ]);
   }
 }

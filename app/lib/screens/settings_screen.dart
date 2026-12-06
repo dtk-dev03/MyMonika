@@ -8,6 +8,7 @@ import '../app_state.dart';
 import '../l10n/app_localizations.dart';
 import '../lines.dart';
 import '../build_info.dart';
+import '../services/backup.dart';
 import '../services/game_fonts.dart';
 import '../services/notifications.dart';
 import '../theme.dart';
@@ -136,6 +137,35 @@ class _SettingsScreenState extends State<SettingsScreen> {
     messenger.showSnackBar(
         SnackBar(content: Text(found > 0 ? t.fontsLoaded : t.fontsNotFound)));
     if (found > 0) s.refresh();
+  }
+
+  void _toast(String text) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+  }
+
+  Future<void> _confirmDeleteAll() async {
+    final t = AppLocalizations.of(context);
+    final yes = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(t.deleteAll),
+        content: Text(t.deleteAllWarning),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, false), child: Text(t.cancel)),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: const Color(0xFFC0392B)),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(t.delete),
+          ),
+        ],
+      ),
+    );
+    if (yes != true) return;
+    await GameFonts.reset();
+    await s.deleteAll();
+    if (mounted) Navigator.of(context).popUntil((r) => r.isFirst);
   }
 
   Widget _sub(String text) => Padding(
@@ -310,6 +340,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             onTap: () => s.setChatter(c),
                           ),
                       ]),
+                      _sub(t.whatSheTalksAbout),
+                      MmCheck(
+                        label: t.romanticLines,
+                        selected: s.romanticLines,
+                        onTap: () => s.setRomanticLines(!s.romanticLines),
+                      ),
+                      MmCheck(
+                        label: t.sensitiveMode,
+                        selected: s.sensitiveMode,
+                        onTap: () => s.setSensitiveMode(!s.sensitiveMode),
+                      ),
                       _sub(t.textSpeed),
                       Wrap(children: [
                         for (final x in TextSpeed.values)
@@ -319,6 +360,63 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             onTap: () => s.setTextSpeed(x),
                           ),
                       ]),
+                    ],
+                  ),
+                ),
+              ),
+              MmCard(
+                title: t.widgetTitle,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Wrap(children: [
+                        MmCheck(
+                          label: t.widgetRoom,
+                          selected: s.widgetStyle == WidgetStyle.room,
+                          onTap: () => s.setWidgetStyle(WidgetStyle.room),
+                        ),
+                        MmCheck(
+                          label: t.widgetJustMonika,
+                          selected: s.widgetStyle == WidgetStyle.justMonika,
+                          onTap: () => s.setWidgetStyle(WidgetStyle.justMonika),
+                        ),
+                      ]),
+                      _sub(t.widgetTextTitle),
+                      Wrap(children: [
+                        MmCheck(
+                          label: t.widgetTextOff,
+                          selected: s.widgetText == WidgetText.off,
+                          onTap: () => s.setWidgetText(WidgetText.off),
+                        ),
+                        MmCheck(
+                          label: t.widgetTextWhile(s.widgetSeconds),
+                          selected: s.widgetText == WidgetText.forAWhile,
+                          onTap: () => s.setWidgetText(WidgetText.forAWhile),
+                        ),
+                        MmCheck(
+                          label: t.widgetTextAlways,
+                          selected: s.widgetText == WidgetText.always,
+                          onTap: () => s.setWidgetText(WidgetText.always),
+                        ),
+                      ]),
+                      if (s.widgetText == WidgetText.forAWhile)
+                        Wrap(children: [
+                          for (final sec in const [10, 30])
+                            MmCheck(
+                              label: t.seconds(sec),
+                              selected: s.widgetSeconds == sec,
+                              onTap: () => s.setWidgetSeconds(sec),
+                            ),
+                        ]),
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+                        child: Text(t.widgetHowTo,
+                            style: TextStyle(
+                                fontSize: 13,
+                                color: MmPalette.of(context).muted)),
+                      ),
                     ],
                   ),
                 ),
@@ -375,6 +473,52 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           label: t.allowSideways,
                           selected: s.allowSideways,
                           onTap: () => s.setAllowSideways(!s.allowSideways),
+                        ),
+                        MmCheck(
+                          label: t.batterySaver,
+                          selected: s.batterySaver,
+                          onTap: () => s.setBatterySaver(!s.batterySaver),
+                        ),
+                      ]),
+                    ),
+                    MmCard(
+                      child: Column(children: [
+                        ListTile(
+                          leading: Icon(Icons.replay,
+                              color: MmPalette.of(context).accent),
+                          title: Text(t.showTourAgain),
+                          onTap: () async {
+                            await s.resetTour();
+                            if (context.mounted) Navigator.of(context).pop();
+                          },
+                        ),
+                        if (Backup.available) ...[
+                          ListTile(
+                            leading: Icon(Icons.save_alt,
+                                color: MmPalette.of(context).accent),
+                            title: Text(t.backupSave),
+                            onTap: () async {
+                              final ok = await Backup.save(s.exportBackup());
+                              _toast(ok ? t.backupSaved : t.somethingWrong);
+                            },
+                          ),
+                          ListTile(
+                            leading: Icon(Icons.restore,
+                                color: MmPalette.of(context).accent),
+                            title: Text(t.backupRestore),
+                            onTap: () async {
+                              final text = await Backup.load();
+                              if (text == null) return;
+                              final ok = await s.importBackup(text);
+                              _toast(ok ? t.backupRestored : t.backupWrongFile);
+                            },
+                          ),
+                        ],
+                        ListTile(
+                          leading: const Icon(Icons.delete_forever,
+                              color: Color(0xFFC0392B)),
+                          title: Text(t.deleteAll),
+                          onTap: _confirmDeleteAll,
                         ),
                       ]),
                     ),

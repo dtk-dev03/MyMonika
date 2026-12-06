@@ -9,4 +9,5 @@ class Notifications {
   static Future<bool> requestPermission() async => false;
   static Future<void> test(Lines lines) async {}
   static Future<void> reschedule(AppState s, Lines lines) async {}
+  static Future<void> remindAt(DateTime at, String body) async {}
 }

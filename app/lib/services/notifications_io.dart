@@ -83,6 +83,19 @@ class Notifications {
     }
   }
 
+  /// A one-time reminder from "Ask Monika".
+  static Future<void> remindAt(DateTime at, String body) async {
+    final when = tz.TZDateTime.from(at, tz.local);
+    await _plugin.zonedSchedule(
+      id: 1000 + (at.millisecondsSinceEpoch ~/ 60000) % 100000,
+      title: 'Monika',
+      body: body,
+      scheduledDate: when,
+      notificationDetails: _details,
+      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+    );
+  }
+
   static Future<void> _daily(int id, int hour, int minute, String body) async {
     final now = tz.TZDateTime.now(tz.local);
     var at = tz.TZDateTime(tz.local, now.year, now.month, now.day, hour, minute);

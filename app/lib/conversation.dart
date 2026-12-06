@@ -11,74 +11,127 @@ import 'lines.dart';
 import 'services/widget_bridge.dart';
 
 /// Runs Monika's talking, like in MAS:
-/// - she greets once when the app opens,
+/// - she greets once when the app opens (the tour on the very first start),
 /// - when she has finished, the textbox hides and she just sits there,
 /// - tapping only continues if she has more to say,
+/// - some chatter lines are questions with answer buttons,
 /// - now and then she says something by herself (Random chatter),
 ///   but never during quiet hours.
 class Conversation extends ChangeNotifier {
   Conversation(this.state, this.lines);
 
   final AppState state;
-  final Lines lines;
-  final _queue = <String>[];
+  Lines lines;
+  final _queue = <Said>[];
   final _rng = Random();
   Timer? _chatterTimer;
+  Timer? _quietCheck;
+  bool _wasQuiet = false;
 
-  String? _current;
+  Said? _current;
+  bool _inTour = false;
 
-  /// The line on screen, or null when the textbox is hidden.
-  String? get current => _current;
+  // kisses in a row
+  int _kisses = 0;
+  DateTime? _lastKiss;
+
+  /// What's on screen, or null when the textbox is hidden.
+  Said? get current => _current;
   bool get talking => _current != null;
   bool get hasMore => _queue.isNotEmpty;
+  bool get inTour => _inTour;
 
   /// Called when the app opens or comes back to the front.
   void greet({required bool firstStart}) {
-    final situation = lines.openingSituation(firstStart: firstStart);
-    say([lines.pick(situation)]);
+    if (firstStart && !state.tourDone && lines.has('tour_welcome')) {
+      startTour();
+    } else {
+      sayFrom(lines.openingSituation(firstStart: firstStart));
+    }
     state.markOpened();
+    _wasQuiet = state.isQuietNow();
     _planChatter();
+    _quietCheck?.cancel();
+    _quietCheck = Timer.periodic(const Duration(minutes: 1), (_) => _checkQuiet());
   }
 
-  /// Show one or more lines in a row.
+  // --- saying things ------------------------------------------------------------
   void say(List<String> parts) {
     if (parts.isEmpty) return;
     _queue
       ..clear()
-      ..addAll(parts.skip(1));
-    _show(parts.first);
+      ..addAll(parts.skip(1).map((t) => Said('', t)));
+    _show(Said('', parts.first));
   }
 
-  void sayFrom(String situation) => say([lines.pick(situation)]);
+  void sayFrom(String situation, {Map<String, String> extra = const {}}) =>
+      say([lines.pick(situation, extra: extra)]);
 
-  void _show(String line) {
-    _current = line;
-    state.addToHistory(line);
-    WidgetBridge.update(line: line, sky: state.currentSky);
+  void _show(Said s) {
+    _current = s;
+    state.addToHistory(s.text);
+    WidgetBridge.showLine(state, s.text);
     notifyListeners();
   }
 
   /// The user tapped the finished textbox: next part, or hide the box.
   void next() {
+    if (_current?.isQuestion ?? false) return; // waits for an answer button
     if (_queue.isNotEmpty) {
       _show(_queue.removeAt(0));
     } else {
+      if (_inTour) {
+        _inTour = false;
+        state.setTourDone();
+      }
       _current = null;
       notifyListeners();
     }
   }
 
-  /// "Talk" button: something to chat about.
-  void talk() => sayFrom(_chatterSituation());
-
-  String _chatterSituation() {
-    if (lines.has('random_chatter')) return 'random_chatter';
-    // Until Timo's chatter lines exist, use the everyday ones.
-    const pool = ['drink_water', 'study_break'];
-    return pool[_rng.nextInt(pool.length)];
+  /// An answer button was tapped: she replies.
+  void answer(Choice c) {
+    _queue.clear();
+    _show(Said('', c.response));
   }
 
-  // --- random chatter --------------------------------------------------------
+  /// "Talk": something from her chatter (may be a question).
+  void talk() {
+    _queue.clear();
+    _show(lines.chatter());
+  }
+
+  // --- first-start tour ---------------------------------------------------------------
+  void startTour() {
+    final parts = [
+      for (final s in Lines.tour)
+        if (lines.has(s)) lines.pick(s),
+    ];
+    if (parts.isEmpty) return;
+    _inTour = true;
+    say(parts);
+  }
+
+  void skipTour() {
+    _inTour = false;
+    state.setTourDone();
+    _queue.clear();
+    sayFrom('tour_skipped');
+  }
+
+  // --- kisses ----------------------------------------------------------------------
+  void kiss() {
+    final now = DateTime.now();
+    if (_lastKiss == null || now.difference(_lastKiss!) > Lines.kissReset) {
+      _kisses = 0;
+    }
+    _kisses++;
+    _lastKiss = now;
+    buzz();
+    sayFrom(Lines.kissSituation(_kisses));
+  }
+
+  // --- random chatter and quiet hours ------------------------------------------------
   static const _gaps = {
     Chatter.rarely: (20, 35),
     Chatter.sometimes: (8, 15),
@@ -91,16 +144,25 @@ class Conversation extends ChangeNotifier {
     if (gap == null) return; // never
     final minutes = gap.$1 + _rng.nextInt(gap.$2 - gap.$1 + 1);
     _chatterTimer = Timer(Duration(minutes: minutes), () {
-      if (!talking && !state.isQuietNow()) sayFrom(_chatterSituation());
+      if (!talking && !state.isQuietNow()) talk();
       _planChatter();
     });
+  }
+
+  void _checkQuiet() {
+    final quiet = state.isQuietNow();
+    if (quiet && !_wasQuiet && !talking) sayFrom('quiet_hours_start');
+    _wasQuiet = quiet;
   }
 
   /// Settings changed (e.g. chatter frequency).
   void settingsChanged() => _planChatter();
 
   /// App went to the background: no chatter while nobody is looking.
-  void pause() => _chatterTimer?.cancel();
+  void pause() {
+    _chatterTimer?.cancel();
+    _quietCheck?.cancel();
+  }
 
   /// A small tap feeling, only if the user turned vibrations on.
   void buzz() {
@@ -110,6 +172,7 @@ class Conversation extends ChangeNotifier {
   @override
   void dispose() {
     _chatterTimer?.cancel();
+    _quietCheck?.cancel();
     super.dispose();
   }
 }
