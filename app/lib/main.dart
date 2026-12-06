@@ -9,7 +9,8 @@
 import 'package:flutter_localizations/flutter_localizations.dart'
     show GlobalWidgetsLocalizations;
 import 'package:flutter/foundation.dart' show LicenseRegistry, LicenseEntryWithLineBreaks;
-import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter/services.dart'
+    show rootBundle, SystemChrome, DeviceOrientation;
 import 'package:material_ui/material_ui.dart';
 
 import 'app_state.dart';
@@ -74,11 +75,18 @@ class _MyMonikaAppState extends State<MyMonikaApp> with WidgetsBindingObserver {
   /// True only right after the notice was accepted for the first time.
   bool _justAccepted = false;
 
+  void _applyOrientation() {
+    SystemChrome.setPreferredOrientations(widget.state.allowSideways
+        ? const []
+        : const [DeviceOrientation.portraitUp]);
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
       listenable: widget.state,
       builder: (context, _) {
+        _applyOrientation();
         final s = widget.state;
         return MaterialApp(
           debugShowCheckedModeBanner: false,
@@ -102,10 +110,12 @@ class _MyMonikaAppState extends State<MyMonikaApp> with WidgetsBindingObserver {
                 )
               : child!,
           home: !s.noticeAccepted
-              ? NoticeScreen(onAccept: () {
-                  _justAccepted = true;
-                  s.acceptNotice();
-                })
+              ? NoticeScreen(
+                  onLanguage: s.chooseLanguage,
+                  onAccept: () {
+                    _justAccepted = true;
+                    s.acceptNotice();
+                  })
               : (!kTesting && !s.hasPack)
                   ? const PackNeededScreen()
                   : HomeScreen(

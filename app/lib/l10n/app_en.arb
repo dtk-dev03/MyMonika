@@ -64,5 +64,48 @@
   "fontsLoaded": "Game fonts loaded!",
   "fontsNotFound": "No game fonts found in this pack. Make a new pack with Exporter 0.1.5 or newer.",
   "fontsHowTo": "Pick monika-pack.zip, or the three font files from the pack's assets/fonts folder.",
-  "creditsMadeBySub": "App, logo and Monika's lines"
+  "creditsMadeBySub": "App, logo and Monika's lines",
+  "extras": "Extras",
+  "history": "History",
+  "about": "About",
+  "favourites": "Favourites",
+  "noFavourites": "No favourites yet. Tap a heart to keep a line.",
+  "historyEmpty": "Nothing here yet. Talk to Monika!",
+  "version": "Version",
+  "privacyTitle": "Your privacy",
+  "privacyBody": "Everything stays on your phone. MyMonika has no account, no ads and no tracking, and it never sends your data anywhere.",
+  "checkUpdates": "Check for updates",
+  "guide": "Guide",
+  "newOutfit": "New outfit",
+  "noOutfits": "No outfits saved yet.",
+  "rename": "Rename",
+  "delete": "Delete",
+  "outfitsLater": "The clothes for each outfit are added once Monika can be shown.",
+  "settingsMonika": "Monika",
+  "distance": "Distance",
+  "distanceClose": "Close",
+  "distanceNormal": "Normal",
+  "distanceFar": "Far",
+  "randomChatter": "Random chatter",
+  "chatterNever": "Never",
+  "chatterRarely": "Rarely",
+  "chatterSometimes": "Sometimes",
+  "chatterOften": "Often",
+  "textSpeed": "Text speed",
+  "speedSlow": "Slow",
+  "speedNormal": "Normal",
+  "speedFast": "Fast",
+  "speedInstant": "Instant",
+  "quietHours": "Quiet hours",
+  "moreOptions": "More options",
+  "vibrations": "Vibrations",
+  "allowSideways": "Allow sideways (shows the whole room)",
+  "daysTogether": "Day {count} together",
+  "@daysTogether": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

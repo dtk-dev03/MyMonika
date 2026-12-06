@@ -10,8 +10,25 @@ import '../widgets/polka_dots.dart';
 
 /// Shown on first start, as asked by Team Salvato's fan guidelines.
 class NoticeScreen extends StatelessWidget {
-  const NoticeScreen({super.key, required this.onAccept});
+  const NoticeScreen({
+    super.key,
+    required this.onAccept,
+    required this.onLanguage,
+  });
   final VoidCallback onAccept;
+
+  /// The user picked a language (first screen asks right away).
+  final ValueChanged<String> onLanguage;
+
+  static const languageNames = {
+    'en': 'English',
+    'de': 'Deutsch',
+    'zh': '中文',
+    'ja': '日本語',
+    'ko': '한국어',
+    'es': 'Español',
+    'fr': 'Français',
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -24,6 +41,23 @@ class NoticeScreen extends StatelessWidget {
               padding: const EdgeInsets.all(24),
               child: Column(
                 children: [
+                  Wrap(
+                    alignment: WrapAlignment.center,
+                    spacing: 6,
+                    runSpacing: 6,
+                    children: [
+                      for (final e in languageNames.entries)
+                        ChoiceChip(
+                          label: Text(e.value),
+                          selected:
+                              Localizations.localeOf(context).languageCode ==
+                                  e.key,
+                          selectedColor: MmPalette.of(context).accentSoft,
+                          onSelected: (_) => onLanguage(e.key),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 20),
                   ClipRRect(
                     borderRadius: BorderRadius.circular(28),
                     child: Image.asset('assets/logo.png', width: 120),

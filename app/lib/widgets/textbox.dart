@@ -16,11 +16,19 @@ class MonikaTextbox extends StatefulWidget {
     required this.text,
     this.speaker = 'Monika',
     this.onNext,
+    this.msPerLetter = 28,
+    this.menu,
   });
 
   final String text;
   final String speaker;
   final VoidCallback? onNext;
+
+  /// 0 = show the whole line at once.
+  final int msPerLetter;
+
+  /// Small menu row inside the box, like DDLC's quick menu.
+  final Widget? menu;
 
   @override
   State<MonikaTextbox> createState() => _MonikaTextboxState();
@@ -51,8 +59,14 @@ class _MonikaTextboxState extends State<MonikaTextbox>
 
   void _start() {
     _timer?.cancel();
+    if (widget.msPerLetter <= 0 ||
+        WidgetsBinding.instance.platformDispatcher.accessibilityFeatures
+            .disableAnimations) {
+      _shown = widget.text.length;
+      return;
+    }
     _shown = 0;
-    _timer = Timer.periodic(const Duration(milliseconds: 28), (t) {
+    _timer = Timer.periodic(Duration(milliseconds: widget.msPerLetter), (t) {
       if (!mounted) return;
       setState(() => _shown++);
       if (_done) t.cancel();
@@ -110,14 +124,25 @@ class _MonikaTextboxState extends State<MonikaTextbox>
               child: CustomPaint(
                 painter: DotsPainter(color: p.boxDot, spacing: 56, radius: 13),
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(18, 24, 18, 26),
-                  child: ExcludeSemantics(
-                    child: Stack(children: [
-                      Opacity(
-                          opacity: 0,
-                          child: _Dialogue(widget.text, style, p)),
-                      _Dialogue(visible, style, p),
-                    ]),
+                  padding: EdgeInsets.fromLTRB(
+                      18, 24, 18, widget.menu == null ? 26 : 6),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      ExcludeSemantics(
+                        child: Stack(children: [
+                          Opacity(
+                              opacity: 0,
+                              child: _Dialogue(widget.text, style, p)),
+                          _Dialogue(visible, style, p),
+                        ]),
+                      ),
+                      if (widget.menu != null) ...[
+                        const SizedBox(height: 10),
+                        widget.menu!,
+                      ],
+                    ],
                   ),
                 ),
               ),
@@ -142,7 +167,7 @@ class _MonikaTextboxState extends State<MonikaTextbox>
             if (_done)
               Positioned(
                 right: 14,
-                bottom: 8,
+                bottom: widget.menu == null ? 8 : 34,
                 child: AnimatedBuilder(
                   animation: _bob,
                   builder: (_, child) => Transform.translate(

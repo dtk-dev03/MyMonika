@@ -44,6 +44,7 @@ dependencies:
   archive: any
   file_picker: any
   path_provider: any
+  package_info_plus: any
   flutter_localizations:
     sdk: flutter
 
@@ -72,6 +73,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/logo.png
+    - assets/logo-transparent.png
     - assets/lines/
     - assets/fonts/
 

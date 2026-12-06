@@ -12,6 +12,29 @@ enum TimeMode { auto, sunrise, day, sunset, night }
 /// day/night interface option.
 enum UiMode { phone, light, dark, dayNight }
 
+/// How close the view is to Monika.
+enum Distance { close, normal, far }
+
+/// How often Monika talks by herself while the app is open.
+enum Chatter { never, rarely, sometimes, often }
+
+/// How fast her text types out.
+enum TextSpeed { slow, normal, fast, instant }
+
+/// One line Monika said, for the History page.
+class SaidLine {
+  SaidLine(this.text, this.at, {this.favourite = false});
+  final String text;
+  final DateTime at;
+  bool favourite;
+
+  Map<String, Object> toJson() =>
+      {'t': text, 'a': at.toIso8601String(), 'f': favourite};
+  static SaidLine fromJson(Map<String, dynamic> j) => SaidLine(
+      j['t'] as String, DateTime.parse(j['a'] as String),
+      favourite: j['f'] == true);
+}
+
 /// All settings the user can change, saved on the phone.
 class AppState extends ChangeNotifier {
   AppState(this._p);
@@ -140,21 +163,22 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  // --- outfit slots and expression presets --------------------------------
-  static const slotCount = 5;
+  // --- outfits ------------------------------------------------------------
+  /// Saved outfits by name. As many as the user likes.
+  List<String> get outfits => _p.getStringList('outfits') ??
+      (_p.getStringList('outfitSlots') ?? const [])
+          .where((e) => e.isNotEmpty)
+          .toList();
 
-  /// Names of saved outfits; empty string = empty slot.
-  List<String> get outfitSlots {
-    final l = _p.getStringList('outfitSlots') ?? const [];
-    return List.generate(slotCount, (i) => i < l.length ? l[i] : '');
-  }
-
-  Future<void> setOutfitSlot(int i, String name) async {
-    final l = outfitSlots;
-    l[i] = name.trim();
-    await _p.setStringList('outfitSlots', l);
+  Future<void> _setOutfits(List<String> l) async {
+    await _p.setStringList('outfits', l);
     notifyListeners();
   }
+
+  Future<void> addOutfit(String name) => _setOutfits([...outfits, name.trim()]);
+  Future<void> renameOutfit(int i, String name) =>
+      _setOutfits([...outfits]..[i] = name.trim());
+  Future<void> deleteOutfit(int i) => _setOutfits([...outfits]..removeAt(i));
 
   /// Expression presets: name -> MAS expression code (e.g. "1eua").
   Map<String, String> get presets {
@@ -181,6 +205,101 @@ class AppState extends ChangeNotifier {
 
   /// Rebuild the app, e.g. after new fonts were loaded.
   void refresh() => notifyListeners();
+
+  // --- language chosen on first start ---------------------------------------
+  bool get languageChosen => _p.getBool('languageChosen') ?? false;
+  Future<void> chooseLanguage(String code) async {
+    await _p.setString('locale', code);
+    await _p.setBool('languageChosen', true);
+    notifyListeners();
+  }
+
+  // --- Monika and talking ------------------------------------------------------
+  Distance get distance => Distance.values[(_p.getInt('distance') ?? 1).clamp(0, 2)];
+  Future<void> setDistance(Distance d) => _setInt('distance', d.index);
+
+  Chatter get chatter => Chatter.values[(_p.getInt('chatter') ?? 2).clamp(0, 3)];
+  Future<void> setChatter(Chatter c) => _setInt('chatter', c.index);
+
+  TextSpeed get textSpeed =>
+      TextSpeed.values[(_p.getInt('textSpeed') ?? 1).clamp(0, 3)];
+  Future<void> setTextSpeed(TextSpeed t) => _setInt('textSpeed', t.index);
+
+  /// Milliseconds per letter while typing.
+  int get msPerLetter => const [45, 28, 12, 0][textSpeed.index];
+
+  // --- quiet hours ---------------------------------------------------------------
+  bool get quietOn => _p.getBool('quietOn') ?? false;
+  TimeOfDay get quietFrom => _time('quietFrom', 22, 0);
+  TimeOfDay get quietTo => _time('quietTo', 7, 0);
+  Future<void> setQuiet({bool? on, TimeOfDay? from, TimeOfDay? to}) async {
+    if (on != null) await _p.setBool('quietOn', on);
+    if (from != null) await _p.setInt('quietFrom', from.hour * 60 + from.minute);
+    if (to != null) await _p.setInt('quietTo', to.hour * 60 + to.minute);
+    notifyListeners();
+  }
+
+  /// Is it quiet time right now? Works across midnight (e.g. 22:00-07:00).
+  bool isQuietNow([DateTime? now]) {
+    if (!quietOn) return false;
+    final n = now ?? DateTime.now();
+    final m = n.hour * 60 + n.minute;
+    final f = quietFrom.hour * 60 + quietFrom.minute;
+    final t = quietTo.hour * 60 + quietTo.minute;
+    if (f == t) return false;
+    return f < t ? (m >= f && m < t) : (m >= f || m < t);
+  }
+
+  // --- small comforts ------------------------------------------------------------
+  /// Vibrations are off unless the user turns them on.
+  bool get vibrations => _p.getBool('vibrations') ?? false;
+  Future<void> setVibrations(bool v) async {
+    await _p.setBool('vibrations', v);
+    notifyListeners();
+  }
+
+  bool get allowSideways => _p.getBool('allowSideways') ?? false;
+  Future<void> setAllowSideways(bool v) async {
+    await _p.setBool('allowSideways', v);
+    notifyListeners();
+  }
+
+  Future<void> _setInt(String k, int v) async {
+    await _p.setInt(k, v);
+    notifyListeners();
+  }
+
+  // --- history -------------------------------------------------------------------
+  static const historyMax = 300;
+
+  List<SaidLine> get history {
+    final raw = _p.getString('history');
+    if (raw == null) return [];
+    return (jsonDecode(raw) as List)
+        .map((e) => SaidLine.fromJson(Map<String, dynamic>.from(e as Map)))
+        .toList();
+  }
+
+  Future<void> _saveHistory(List<SaidLine> l) =>
+      _p.setString('history', jsonEncode([for (final e in l) e.toJson()]));
+
+  Future<void> addToHistory(String text) async {
+    final l = history..add(SaidLine(text, DateTime.now()));
+    // keep favourites, drop the oldest others
+    while (l.length > historyMax) {
+      final i = l.indexWhere((e) => !e.favourite);
+      if (i < 0) break;
+      l.removeAt(i);
+    }
+    await _saveHistory(l);
+  }
+
+  Future<void> toggleFavourite(int i) async {
+    final l = history;
+    l[i].favourite = !l[i].favourite;
+    await _saveHistory(l);
+    notifyListeners();
+  }
 
   // --- small storage for the line picker ----------------------------------
   String? getRaw(String k) => _p.getString(k);

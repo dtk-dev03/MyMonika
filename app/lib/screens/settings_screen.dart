@@ -46,7 +46,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
   AppState get s => widget.state;
 
   @override
+  void initState() {
+    super.initState();
+    s.addListener(_rebuild);
+  }
+
+  void _rebuild() {
+    if (mounted) setState(() {});
+  }
+
+  @override
   void dispose() {
+    s.removeListener(_rebuild);
     _name.dispose();
     super.dispose();
   }
@@ -127,6 +138,27 @@ class _SettingsScreenState extends State<SettingsScreen> {
     if (found > 0) s.refresh();
   }
 
+  Widget _sub(String text) => Padding(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+        child: Text(text,
+            style: TextStyle(
+                fontWeight: FontWeight.w800,
+                color: MmPalette.of(context).text)),
+      );
+
+  Widget _timeButton(TimeOfDay at, Future<void> Function(TimeOfDay) set) =>
+      TextButton(
+        onPressed: () async {
+          final v = await showTimePicker(context: context, initialTime: at);
+          if (v != null) await set(v);
+        },
+        child: Text(at.format(context),
+            style: TextStyle(
+                fontFamily: MmFonts.hand,
+                fontSize: 20,
+                color: MmPalette.of(context).accent)),
+      );
+
   Widget _notifRow(String label, bool on, TimeOfDay at, VoidCallback toggle,
       VoidCallback pickTime) {
     return Row(children: [
@@ -155,6 +187,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
       TimeMode.day: t.timeDay,
       TimeMode.sunset: t.timeSunset,
       TimeMode.night: t.timeNight,
+    };
+    final distNames = {
+      Distance.close: t.distanceClose,
+      Distance.normal: t.distanceNormal,
+      Distance.far: t.distanceFar,
+    };
+    final chatterNames = {
+      Chatter.never: t.chatterNever,
+      Chatter.rarely: t.chatterRarely,
+      Chatter.sometimes: t.chatterSometimes,
+      Chatter.often: t.chatterOften,
+    };
+    final speedNames = {
+      TextSpeed.slow: t.speedSlow,
+      TextSpeed.normal: t.speedNormal,
+      TextSpeed.fast: t.speedFast,
+      TextSpeed.instant: t.speedInstant,
     };
     final uiNames = {
       UiMode.phone: t.uiPhone,
@@ -237,20 +286,41 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
               ),
               MmCard(
-                title: t.settingsTimeOfDay,
+                title: t.settingsMonika,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 8),
-                  child: Wrap(children: [
-                    for (final m in TimeMode.values)
-                      MmCheck(
-                        label: timeNames[m]!,
-                        selected: s.timeMode == m,
-                        onTap: () async {
-                          await s.setTimeMode(m);
-                          setState(() {});
-                        },
-                      ),
-                  ]),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _sub(t.distance),
+                      Wrap(children: [
+                        for (final d in Distance.values)
+                          MmCheck(
+                            label: distNames[d]!,
+                            selected: s.distance == d,
+                            onTap: () => s.setDistance(d),
+                          ),
+                      ]),
+                      _sub(t.randomChatter),
+                      Wrap(children: [
+                        for (final c in Chatter.values)
+                          MmCheck(
+                            label: chatterNames[c]!,
+                            selected: s.chatter == c,
+                            onTap: () => s.setChatter(c),
+                          ),
+                      ]),
+                      _sub(t.textSpeed),
+                      Wrap(children: [
+                        for (final x in TextSpeed.values)
+                          MmCheck(
+                            label: speedNames[x]!,
+                            selected: s.textSpeed == x,
+                            onTap: () => s.setTextSpeed(x),
+                          ),
+                      ]),
+                    ],
+                  ),
                 ),
               ),
               MmCard(
@@ -260,6 +330,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       () => _toggle(true, !s.morningOn), () => _pickTime(true)),
                   _notifRow(t.goodNightMessage, s.nightOn, s.bedtime,
                       () => _toggle(false, !s.nightOn), () => _pickTime(false)),
+                  Row(children: [
+                    Expanded(
+                      child: MmCheck(
+                        label: t.quietHours,
+                        selected: s.quietOn,
+                        onTap: () => s.setQuiet(on: !s.quietOn),
+                      ),
+                    ),
+                    if (s.quietOn) ...[
+                      _timeButton(s.quietFrom, (v) => s.setQuiet(from: v)),
+                      Text('–', style: TextStyle(color: MmPalette.of(context).muted)),
+                      _timeButton(s.quietTo, (v) => s.setQuiet(to: v)),
+                    ],
+                    const SizedBox(width: 8),
+                  ]),
                   Padding(
                     padding: const EdgeInsets.all(12),
                     child: MmButton(
@@ -273,39 +358,79 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ),
                 ]),
               ),
+              Theme(
+                data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+                child: ExpansionTile(
+                  tilePadding: const EdgeInsets.symmetric(horizontal: 6),
+                  title: OutlinedLabel(t.moreOptions, size: 22, align: TextAlign.left),
+                  children: [
+                    MmCard(
+                      child: Column(children: [
+                        MmCheck(
+                          label: t.vibrations,
+                          selected: s.vibrations,
+                          onTap: () => s.setVibrations(!s.vibrations),
+                        ),
+                        MmCheck(
+                          label: t.allowSideways,
+                          selected: s.allowSideways,
+                          onTap: () => s.setAllowSideways(!s.allowSideways),
+                        ),
+                      ]),
+                    ),
               MmCard(
-                title: t.settingsSpritePack,
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(t.spritePackLater),
-                      if (kTesting) ...[
-                        const SizedBox(height: 12),
-                        Text(t.fontsHowTo,
-                            style: TextStyle(
-                                fontSize: 13,
-                                color: MmPalette.of(context).muted)),
-                        const SizedBox(height: 6),
-                        MmButton(
-                          label: t.testingFonts,
-                          icon: Icons.font_download_outlined,
-                          size: 18,
-                          onPressed: _importFonts,
-                        ),
-                        MmButton(
-                          label: t.testingFontsReset,
-                          icon: Icons.restart_alt,
-                          size: 18,
-                          onPressed: () async {
-                            await GameFonts.reset();
-                            s.refresh();
-                          },
-                        ),
-                      ],
-                    ],
+                    title: t.settingsTimeOfDay,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      child: Wrap(children: [
+                        for (final m in TimeMode.values)
+                          MmCheck(
+                            label: timeNames[m]!,
+                            selected: s.timeMode == m,
+                            onTap: () async {
+                              await s.setTimeMode(m);
+                              setState(() {});
+                            },
+                          ),
+                      ]),
+                    ),
                   ),
+              MmCard(
+                    title: t.settingsSpritePack,
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(t.spritePackLater),
+                          if (kTesting) ...[
+                            const SizedBox(height: 12),
+                            Text(t.fontsHowTo,
+                                style: TextStyle(
+                                    fontSize: 13,
+                                    color: MmPalette.of(context).muted)),
+                            const SizedBox(height: 6),
+                            MmButton(
+                              label: t.testingFonts,
+                              icon: Icons.font_download_outlined,
+                              size: 18,
+                              onPressed: _importFonts,
+                            ),
+                            MmButton(
+                              label: t.testingFontsReset,
+                              icon: Icons.restart_alt,
+                              size: 18,
+                              onPressed: () async {
+                                await GameFonts.reset();
+                                s.refresh();
+                              },
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ),
+                  ],
                 ),
               ),
             ],

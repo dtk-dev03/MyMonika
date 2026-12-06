@@ -8,8 +8,8 @@ import '../theme.dart';
 import '../widgets/ddlc_button.dart';
 import '../widgets/polka_dots.dart';
 
-/// Outfit slots and expression presets. The slots can already be named;
-/// the actual clothes and expressions are added with Monika's sprites.
+/// Saved outfits, as many as you like. The clothes themselves are added
+/// once Monika's sprites can be used.
 class OutfitsScreen extends StatefulWidget {
   const OutfitsScreen({super.key, required this.state});
   final AppState state;
@@ -21,100 +21,86 @@ class OutfitsScreen extends StatefulWidget {
 class _OutfitsScreenState extends State<OutfitsScreen> {
   AppState get s => widget.state;
 
-  Future<void> _editSlot(int i) async {
+  Future<String?> _askName(String initial) async {
     final t = AppLocalizations.of(context);
-    final c = TextEditingController(text: s.outfitSlots[i]);
+    final c = TextEditingController(text: initial);
     final name = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text(t.saveOutfit),
-        content: TextField(
-          controller: c,
-          autofocus: true,
-          decoration: InputDecoration(labelText: t.outfitName),
-        ),
+        title: Text(t.outfitName),
+        content: TextField(controller: c, autofocus: true),
         actions: [
-          TextButton(
-              onPressed: () => Navigator.pop(ctx, ''), child: Text(t.clear)),
-          TextButton(
-              onPressed: () => Navigator.pop(ctx), child: Text(t.cancel)),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(t.cancel)),
           FilledButton(
               onPressed: () => Navigator.pop(ctx, c.text), child: Text(t.save)),
         ],
       ),
     );
     c.dispose();
-    if (name != null) {
-      await s.setOutfitSlot(i, name);
-      setState(() {});
-    }
+    return (name == null || name.trim().isEmpty) ? null : name;
   }
 
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
-    final slots = s.outfitSlots;
-    final presets = s.presets;
+    final p = MmPalette.of(context);
+    final list = s.outfits;
     return Scaffold(
       appBar: AppBar(title: Text(t.outfits)),
       extendBodyBehindAppBar: true,
+      floatingActionButton: FloatingActionButton.extended(
+        backgroundColor: p.accent,
+        foregroundColor: Colors.white,
+        icon: const Icon(Icons.add),
+        label: Text(t.newOutfit),
+        onPressed: () async {
+          final n = await _askName('${t.outfits} ${list.length + 1}');
+          if (n != null) {
+            await s.addOutfit(n);
+            setState(() {});
+          }
+        },
+      ),
       body: PolkaDotBackground(
         child: SafeArea(
           child: ListView(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
             children: [
-              MmCard(
-                title: t.outfitSlots,
-                child: Column(children: [
-                  for (var i = 0; i < slots.length; i++)
-                    ListTile(
-                      leading: CircleAvatar(
-                        backgroundColor: MmPalette.of(context).accentSoft,
-                        child: Text('${i + 1}',
-                            style: const TextStyle(
-                                color: Colors.white,
-                                fontWeight: FontWeight.w900)),
-                      ),
-                      title: Text(slots[i].isEmpty ? t.emptySlot : slots[i],
-                          style: TextStyle(
-                              color: slots[i].isEmpty ? MmPalette.of(context).muted : null)),
-                      trailing:
-                          Icon(Icons.edit_outlined, color: MmPalette.of(context).accent),
-                      onTap: () => _editSlot(i),
-                    ),
-                ]),
-              ),
-              MmCard(
-                title: t.presets,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (presets.isEmpty)
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                        child: Text(t.noPresets,
-                            style: TextStyle(color: MmPalette.of(context).muted)),
-                      ),
-                    for (final e in presets.entries)
-                      ListTile(
-                        title: Text(e.key),
-                        subtitle: Text(e.value),
-                        trailing: IconButton(
-                          icon: const Icon(Icons.delete_outline),
-                          onPressed: () async {
-                            await s.deletePreset(e.key);
-                            setState(() {});
-                          },
-                        ),
-                      ),
-                    Padding(
-                      padding: const EdgeInsets.all(16),
-                      child: Text(t.presetsLater,
-                          style: const TextStyle(fontSize: 13)),
-                    ),
-                  ],
+              if (list.isEmpty)
+                MmCard(
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Text(t.noOutfits, style: TextStyle(color: p.muted)),
+                  ),
                 ),
-              ),
+              for (var i = 0; i < list.length; i++)
+                Card(
+                  color: p.panel,
+                  elevation: 0,
+                  margin: const EdgeInsets.only(bottom: 8),
+                  child: ListTile(
+                    leading: Icon(Icons.checkroom, color: p.accent),
+                    title: Text(list[i]),
+                    trailing: PopupMenuButton<String>(
+                      onSelected: (v) async {
+                        if (v == 'rename') {
+                          final n = await _askName(list[i]);
+                          if (n != null) await s.renameOutfit(i, n);
+                        } else {
+                          await s.deleteOutfit(i);
+                        }
+                        setState(() {});
+                      },
+                      itemBuilder: (_) => [
+                        PopupMenuItem(value: 'rename', child: Text(t.rename)),
+                        PopupMenuItem(value: 'delete', child: Text(t.delete)),
+                      ],
+                    ),
+                  ),
+                ),
+              const SizedBox(height: 8),
+              Text(t.outfitsLater,
+                  style: TextStyle(fontSize: 13, color: p.muted)),
             ],
           ),
         ),
