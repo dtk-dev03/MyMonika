@@ -66,6 +66,7 @@ jobs:
           cache: true
       - name: Build web preview
         run: |
+          flutter create . --platforms web --project-name mymonika --org io.github.dtkdev03 > /dev/null
           flutter pub get
           flutter build web --release --dart-define=MM_TESTING=true --base-href /MyMonika/ 2>&1 | tee ../step.log; exit ${PIPESTATUS[0]}
       - name: Report failure
