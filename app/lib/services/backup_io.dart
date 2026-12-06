@@ -26,7 +26,7 @@ class Backup {
     try {
       final picked = await FilePicker.pickFiles(type: FileType.any);
       if (picked.isEmpty || picked.single.path == null) return null;
-      return File(picked.single.path!).readAsString();
+      return await File(picked.single.path!).readAsString();
     } catch (_) {
       return null;
     }
