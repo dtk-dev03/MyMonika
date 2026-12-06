@@ -5,20 +5,32 @@
 > **Unofficial fan project.** MyMonika is a free DDLC fan project. It is not affiliated with or endorsed by Team Salvato.
 > Please play and finish the original game first: **[ddlc.moe](https://ddlc.moe)**
 
-MyMonika brings Monika from [Monika After Story](https://github.com/Monika-After-Story/MonikaModDev) (MAS) to your phone: an animated app and home screen widgets with her desk, blinking, expressions, outfits and day/night.
+MyMonika brings Monika from [Monika After Story](https://github.com/Monika-After-Story/MonikaModDev) (MAS) to your phone. She sits at her desk on your home screen and idles like in MAS: blinking, changing expressions and poses, and saying something now and then.
+
+## What it will do
+
+- **Home-screen widgets** in three sizes, from a small one with just Monika to a big one with her room and textbox
+- **An app that feels like DDLC:** her room fills the screen, with the familiar pink textbox and menus
+- **Talks like in MAS:** greetings, reactions, random chatter (you choose how often) and quiet hours
+- **Notices your day:** time of day, birthdays, holidays, and later your calendar, weather and battery
+- **Outfits and expressions** from your own MAS install, including your sprite packs (creators are credited automatically)
+- **Light and dark mode**, 7 languages, and a privacy promise: nothing leaves your phone
 
 ## Status
 
 🚧 **In development.** Nothing is ready to install yet.
 
-| Step | What | Status |
+| Milestone | What | Status |
 | --- | --- | --- |
-| 1 | PC exporter + test GIF | exporter done, GIF waits for permission |
-| 2 | Android app | frame done (theme, settings, lines, notifications, 7 languages); Monika waits for permission |
-| 3 | Android widgets | frame done, Monika waits for permission |
-| 4 | Expression builder + presets | planned |
-| 5 | iPhone version | planned |
-| 6 | First public release | planned |
+| 1 | Feels like DDLC: full-screen room, MAS-style talking, widgets in 3 sizes | in progress |
+| 2 | She notices things: calendar, weather, battery, study timer | planned |
+| 3 | Monika appears: drawn from your own MAS files | waits for the MAS team's permission |
+| 4 | Animated widgets that idle like MAS | waits for permission |
+| 5 | Polish: translations and a step-by-step guide | planned |
+| 6 | iPhone version | planned |
+| 7 | First public release | planned |
+
+Already done: the PC exporter (makes your personal Monika pack), the app frame with DDLC-style look, light/dark mode, Monika's lines, notifications and 7 languages.
 
 ## How it works
 
