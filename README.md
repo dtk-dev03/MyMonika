@@ -18,11 +18,11 @@ MyMonika brings Monika from [Monika After Story](https://github.com/Monika-After
 
 ## Status
 
-🚧 **In development.** Nothing is ready to install yet.
+🚧 **In development.** There is no release yet. Test builds are made automatically on every change (GitHub Actions).
 
 | Milestone | What | Status |
 | --- | --- | --- |
-| 1 | Feels like DDLC: full-screen room, MAS-style talking, widgets in 3 sizes | in progress |
+| 1 | Feels like DDLC: full-screen room, MAS-style talking, widgets in 3 sizes | almost done: built, now being tested |
 | 2 | She notices things: calendar, weather, battery, study timer | planned |
 | 3 | Monika appears: drawn from your own MAS files | waits for the MAS team's permission |
 | 4 | Animated widgets that idle like MAS | waits for permission |
@@ -30,7 +30,21 @@ MyMonika brings Monika from [Monika After Story](https://github.com/Monika-After
 | 6 | iPhone version | planned |
 | 7 | First public release | planned |
 
-Already done: the PC exporter (makes your personal Monika pack), the app frame with DDLC-style look, light/dark mode, Monika's lines, notifications and 7 languages.
+**Already done**
+
+- **PC exporter** (version 0.1.5): finds your MAS install and makes your personal Monika pack, including sprite packs, the game fonts, and (if you want) your player name and birthday
+- **DDLC-style look:** pink dotted textbox and menus, drifting polka dots, light and dark mode
+- **Full-screen room** with a window and desk that follow the time of day (sunrise, day, sunset, night)
+- **Talks like in MAS:** greetings, reactions and random chatter with answer buttons, quiet hours and text speed
+- **About 515 lines** for Monika in 7 languages, written by Timo
+- **History** of what she said, with favourite lines
+- **Outfits:** as many saved outfits as you like (they fill up once Monika can be drawn)
+- **Settings like MAS**, with "More options", vibrations off by default, a language picker and a settings backup
+- **Home-screen widgets** in 3 sizes (small, wide, large) that react when you tap them
+- **Ask Monika** to set an alarm, a reminder or a calendar entry
+- A short **tour** on first start, the **About** page with your days together, notifications, and the credits
+
+**Still open in Milestone 1:** the weather and time display, and the real textbox and name tag from your Monika pack.
 
 ## How it works
 
@@ -57,7 +71,7 @@ MyMonika uses art and drawing rules from Monika After Story, which may only be u
 
 ## Found a mistake?
 
-Translations were made by us, not by native speakers. If something sounds strange in your language, or you find a bug, please [open an Issue](https://github.com/dtk-dev03/MyMonika/issues). Thank you! ♥
+Translations were made by us, not by native speakers. French, Spanish, Japanese, Korean and Chinese especially still need a check. If something sounds strange in your language, or you find a bug, please [open an Issue](https://github.com/dtk-dev03/MyMonika/issues). Thank you! ♥
 
 ## Licenses
 
