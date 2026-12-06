@@ -57,9 +57,17 @@ String linesLanguage(AppState s) {
 }
 
 class MyMonikaApp extends StatefulWidget {
-  const MyMonikaApp({super.key, required this.state, required this.lines});
+  const MyMonikaApp({
+    super.key,
+    required this.state,
+    required this.lines,
+    this.watchBattery = true,
+  });
   final AppState state;
   final Lines lines;
+
+  /// Off in tests, where there is no battery to ask.
+  final bool watchBattery;
 
   @override
   State<MyMonikaApp> createState() => _MyMonikaAppState();
@@ -75,9 +83,11 @@ class _MyMonikaAppState extends State<MyMonikaApp> with WidgetsBindingObserver {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     widget.state.addListener(_maybeReloadLines);
-    _checkBattery();
-    _batteryTimer =
-        Timer.periodic(const Duration(minutes: 5), (_) => _checkBattery());
+    if (widget.watchBattery) {
+      _checkBattery();
+      _batteryTimer =
+          Timer.periodic(const Duration(minutes: 5), (_) => _checkBattery());
+    }
   }
 
   @override
@@ -113,7 +123,7 @@ class _MyMonikaAppState extends State<MyMonikaApp> with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
-      _checkBattery();
+      if (widget.watchBattery) _checkBattery();
       setState(() {});
     }
   }

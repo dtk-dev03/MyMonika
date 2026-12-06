@@ -12,7 +12,8 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     final s = await AppState.load();
     final lines = await Lines.load(s);
-    await tester.pumpWidget(MyMonikaApp(state: s, lines: lines));
+    await tester.pumpWidget(
+        MyMonikaApp(state: s, lines: lines, watchBattery: false));
     await tester.pump();
     expect(find.text('Before we start'), findsWidgets);
     expect(find.textContaining('ddlc.moe'), findsOneWidget);
